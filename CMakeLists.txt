@@ -6,7 +6,7 @@ cmake_minimum_required(VERSION 3.11) # FetchContent is available in 3.11+
 #----------------------------------------
 # Project name and version
 #----------------------------------------
-project(FirstC++RayTest VERSION 1.0 LANGUAGES C CXX)
+project(IncrementalAsteroids VERSION 1.0 LANGUAGES C CXX)
 
 #----------------------------------------
 #Compile options

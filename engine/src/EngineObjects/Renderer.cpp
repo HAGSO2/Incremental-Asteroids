@@ -14,7 +14,8 @@ Shape2D::Shape2D(Vector2 p1, Vector2 p2, Vector2 p3, Color c)
 Shape2D::Shape2D(Color c)
     : form(S_SQUARE), color(c), localVertices({}), worldVertices({}) {};
 
-// TODO:Constructor for not regular square
+Shape2D::Shape2D(Vector2 p2, Color c)
+    : form(S_LINE), color(c), localVertices({p2}), worldVertices({p2}) {};
 
 // Constructor for CUSTOM shape
 Shape2D::Shape2D(vector<Vector2> v, Color c)
@@ -38,6 +39,9 @@ void Shape2D::DrawObject(Transform2D *object)
     break;
   case S_CIRCLE:
     DrawCircleV(object->position, localVertices[0].x, color);
+    break;
+  case S_LINE:
+    DrawLineV(object->position, worldVertices[0], color);
     break;
   case S_CUSTOM:
     // Custom shape drawing logic can be implemented here

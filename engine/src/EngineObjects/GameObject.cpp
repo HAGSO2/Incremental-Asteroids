@@ -1,6 +1,6 @@
 #include "EngineObjects/GameObject.h"
 
-void GameObject2D::AddCollider2D(ColliderType type,
+void GameObject2D::AddCollider2D(ShapeColliderType type,
                                  vector<Vector2 *>
                                      otherPoints)
 {
@@ -23,8 +23,13 @@ GameObject2D::~GameObject2D()
   TraceLog(LOG_DEBUG, "Deleting renderer");
   if (renderer != nullptr)
     delete renderer;
-  TraceLog(LOG_DEBUG, "Deleting transform");
-  delete transform;
+  if (hyerachialTransform == 0)
+  {
+    TraceLog(LOG_DEBUG, "Deleting transform");
+    delete transform;
+  }
+  else
+    TraceLog(LOG_DEBUG, "Not deleting transform because it has a parent");
 };
 
 bool GameObject2D::IsColliding(GameObject2D *other)

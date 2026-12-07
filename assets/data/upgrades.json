@@ -5,55 +5,40 @@
             "description": "Increases projectile damage.",
             "iconPath": "assets/textures/upgrades/Sharper shot.png",
             "id": 0,
-            "level": 0,
             "name": "Sharper Shot",
-            "unlocked": false,
-            "x": 200.0,
-            "y": 100.0
+            "time": -1
         },
         {
             "cost": 100,
             "description": "Fires two projectiles at once.",
             "iconPath": "assets/textures/upgrades/Double shot.png",
             "id": 1,
-            "level": 0,
             "name": "Double Shot",
-            "unlocked": false,
-            "x": 100.0,
-            "y": 100.0
+            "time": 20
         },
         {
             "cost": 400,
             "description": "Grants an extra life.",
             "iconPath": "assets/textures/upgrades/OneUP.png",
             "id": 2,
-            "level": 0,
             "name": "Extra Life",
-            "unlocked": false,
-            "x": 400.0,
-            "y": 100.0
+            "time": -1
         },
         {
             "cost": 300,
             "description": "Fires a continuous laser beam.",
             "iconPath": "assets/textures/upgrades/Laser.png",
             "id": 3,
-            "level": 0,
             "name": "Laser Beam",
-            "unlocked": false,
-            "x": 300.0,
-            "y": 100.0
+            "time": 10
         },
         {
             "cost": 600,
             "description": "Fires homing missiles.",
             "iconPath": "assets/textures/upgrades/Homing shot.png",
             "id": 4,
-            "level": 0,
             "name": "Homing shot",
-            "unlocked": false,
-            "x": 600.0,
-            "y": 100.0
+            "time": 15
         },
         {
             "cost": 800,
@@ -62,31 +47,23 @@
             "id": 5,
             "level": 0,
             "name": "Invencibility",
-            "unlocked": false,
-            "x": 800.0,
-            "y": 100.0
+            "time": 30
         },
         {
             "cost": 500,
             "description": "Provides a temporary shield.",
             "iconPath": "assets/textures/upgrades/Shield.png",
             "id": 6,
-            "level": 0,
             "name": "Shield",
-            "unlocked": false,
-            "x": 500.0,
-            "y": 100.0
+            "time": 35
         },
         {
             "cost": 700,
             "description": "Slows down time for a short duration.",
             "iconPath": "assets/textures/upgrades/Slow.png",
             "id": 7,
-            "level": 0,
             "name": "Time Slowdown",
-            "unlocked": false,
-            "x": 700.0,
-            "y": 100.0
+            "time": 15
         }
     ]
 }

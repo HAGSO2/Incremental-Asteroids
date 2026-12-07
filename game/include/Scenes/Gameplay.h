@@ -25,6 +25,7 @@ class Gameplay : public Scene
     Background *background = nullptr; // Background structure to hold background images and their properties
     Vector2 centerposition;           // Center point for spawning asteroids
     Player *player;
+    Laser *laser = nullptr; // Pointer to the laser object, if active
 
     float asteroidSpawnTimer = 0.0f; // Timer to control asteroid spawning
 
@@ -33,6 +34,8 @@ class Gameplay : public Scene
 
     int scorenum; // Store the score text to display on the screen
     int livesnum; // Store the lives text to display on the screen
+
+    double upgradeTimers[6];
 
 public:
     Gameplay(Music m, GameState *state);
@@ -53,4 +56,5 @@ private:
                               float screenHeight,
                               float minDistance);
     void Defeat();
+    void FireProjectile();
 };

@@ -18,13 +18,14 @@ using namespace std;
 class GameObject
 {
 public:
-    GameObject(){};
+    GameObject() {};
     virtual void DrawObject() = 0;
 };
 
 class GameObject2D
 {
     Transform2D *transform;
+    uint8_t hyerachialTransform = 0; // 0: No parent, 1: Has parent
     Renderer *renderer;
     Collider2D *collider;
 
@@ -37,17 +38,19 @@ public:
         : transform(new Transform2D(pos, rot, scl)), renderer(nullptr), collider(nullptr), id(0), layer(0) {}
     GameObject2D(uint32_t l = 0, Vector2 pos = {0, 0}, float rot = 0.0f, Vector2 scl = {1, 1})
         : transform(new Transform2D(pos, rot, scl)), renderer(nullptr), collider(nullptr), id(0), layer(l) {}
+    // Constructor for objects with a parent transform
+    GameObject2D(uint32_t l, Transform2D *t)
+        : transform(t), renderer(nullptr), collider(nullptr), id(0), layer(l), hyerachialTransform(1) {}
     virtual ~GameObject2D();
 
 #pragma region Transform Methods
     Transform2D *GetTransform() { return transform; }
     Vector2 GetPosition() { return transform->position; }
     float GetRotation() { return transform->rotation; }
+    float &GetRotationRef() { return transform->rotation; }
     Vector2 GetScale() { return transform->scale; }
     Vector2 GetUp() { return transform->Up(); }
     Vector2 GetForward() { return transform->Forward(); }
-    void SetId(uint32_t i) { id = i; }
-    uint32_t GetId() { return id; }
 
     void SetPosition(Vector2 pos)
     {
@@ -83,7 +86,6 @@ public:
     }
 #pragma endregion
 #pragma region Loop Methods
-    // ¿Objetos o Agentes?
     virtual void InitializeObject() = 0;
     void DrawObject()
     {
@@ -101,15 +103,27 @@ public:
             renderer->UnloadObject();
         }
     }
+
+    void SetId(uint32_t i) { id = i; }
+    uint32_t GetId() { return id; }
 #pragma endregion
 #pragma region Components Methods
-    void AddShapeRenderer(Shape2D *r)
+    void AddRenderer(Renderer *r)
     {
         renderer = r;
         renderer->UpdateObject(transform);
     }
-    // TODO: Change the vector to a static array
-    void AddCollider2D(ColliderType type, vector<Vector2 *> otherPoints = {});
+    void AddCollider2D(ShapeColliderType type, vector<Vector2 *> otherPoints = {});
+    //TODO: In some cases the vertices are the one's rendered,
+    // but others are points key to draw primitives from that.
+    // It is important to control that
+    void AddColliderFromRenderer(ShapeColliderType type)
+    {
+        if (renderer != nullptr)
+        {
+            collider = new ShapeCollider(type, renderer->RellevantVertices());
+        }
+    }
 
     bool IsColliding(GameObject2D *other);
 #pragma endregion

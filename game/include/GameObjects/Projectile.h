@@ -12,3 +12,12 @@ public:
     void InitializeObject() override {};
     bool UpdateObject(double deltaTime, Rectangle scene) override;
 };
+
+class Laser : public GameObject2D
+{
+public:
+    Laser(Transform2D *t);
+    ~Laser() = default;
+    void InitializeObject() override {};
+    bool UpdateObject(double deltaTime, Rectangle scene) override { return true; };
+};

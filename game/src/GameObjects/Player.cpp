@@ -14,7 +14,7 @@ void Player::CreateSprite()
     Vector2 p3 = {radius, 0};         // Apex
     // Shape2DLined(Vector2 p1, Vector2 p2, Vector2 p3, Color c, Color linec, float linel); // Constructor for TRIANGLE
     Shape2DLined *renderer = new Shape2DLined(p1, p3, p2, BLACK, WHITE, 1);
-    AddShapeRenderer(renderer);
+    AddRenderer(renderer);
     // return SpriteFormLined(p1, p2, p3, BLACK, 270.0f, WHITE, 1);
 }
 

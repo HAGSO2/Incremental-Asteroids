@@ -9,26 +9,22 @@ struct Upgrade
     int id;
     string name;
     string description;
-    float x;
-    float y;
     string iconPath;
     int cost;
-    bool unlocked;
     int level;
+    int time;
 
-    Upgrade(int id, std::string name, std::string description, const float x, const float y, std::string iconPath, int cost, bool unlocked, int level) : id(id), name(name), description(description), x(x), y(y), iconPath(iconPath), cost(cost), unlocked(unlocked), level(level) {};
+    Upgrade(int id, std::string name, std::string description, std::string iconPath, int cost, int level, int time) : id(id), name(name), description(description), iconPath(iconPath), cost(cost), level(level), time(time) {};
     json ToJson() const
     {
         json upgradeJson;
         upgradeJson["id"] = id;
         upgradeJson["name"] = name;
         upgradeJson["description"] = description;
-        upgradeJson["x"] = x;
-        upgradeJson["y"] = y;
         upgradeJson["iconPath"] = iconPath;
         upgradeJson["cost"] = cost;
-        upgradeJson["unlocked"] = unlocked;
         upgradeJson["level"] = level;
+        upgradeJson["time"] = time;
         return upgradeJson;
     }
 };

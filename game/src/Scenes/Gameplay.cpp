@@ -16,7 +16,7 @@ void Gameplay::Defeat()
 // Constructor
 Gameplay::Gameplay(Music m, GameState *state)
     : Scene(GAMEPLAY, OS_BY_LAYERS, m, NUMBER_LAYERS, {0, GL_ASTEROID, GL_PROJECTILE, 0}), scorenum(0),
-      livesnum(PLAYER_LIVES), gameState(state) /*, player(PLAYER_LIVES)*/
+      livesnum(PLAYER_LIVES), gameState(state), upgradeTimers{-1, -1, -1, -1, -1, -1}
 {
   LoadFromFile();
   // canvas.AddPlainText(10, 10, 100, 30, 20, "Score: %d", &scorenum);
@@ -26,8 +26,6 @@ Gameplay::Gameplay(Music m, GameState *state)
   float h = GetScreenHeight();
   float w = GetScreenWidth();
   centerposition = {w / 2.0f, h / 2.0f};
-  //As in function all objects are destructed, the player needs to be added on InitScene
-  //AddGameObject(player);
 };
 
 void Gameplay::InitScene()
@@ -70,6 +68,48 @@ void Gameplay::UpdateScreen(double deltaTime)
     CreateRandomAsteroid(GetScreenWidth(), GetScreenHeight(), ASTEROID_MIN_DISTANCE);
     asteroidSpawnTimer = 0.0f; // Reset the timer
   }
+
+  // Update upgrade timers
+  for (int i = 0; i < 6; ++i)
+  {
+    if (upgradeTimers[i] > 0)
+    {
+      upgradeTimers[i] -= deltaTime;
+      if (upgradeTimers[i] <= 0)
+      {
+        upgradeTimers[i] = -1; // Ensure it doesn't go below zero
+        switch (i)
+        {
+        case 0:
+          // Double shot upgrade expired
+          break;
+        case 1:
+          // Laser upgrade expired
+          if (laser != nullptr)
+          {
+            EraseGameobject(laser);
+            delete laser;
+            laser = nullptr;
+          }
+          break;
+        case 2:
+          // Homing shot upgrade expired
+          break;
+        case 3:
+          // Invincibility upgrade expired
+          break;
+        case 4:
+          // Shield upgrade expired
+          break;
+        case 5:
+          // Time slowdown upgrade expired
+          break;
+        default:
+          break;
+        }
+      }
+    }
+  }
 };
 
 void Gameplay::DrawScreen()
@@ -106,29 +146,103 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
   // Handle key press events here (e.g., check if specific keys are pressed)
   canvas.UpdateKeyboard(k);
 
-  if (k == KEY_LEFT)
+  switch (k)
   {
+  case KEY_LEFT:
     player->SetRotateLeft();
-  }
-  else if (k == KEY_RIGHT)
-  {
+    break;
+  case KEY_RIGHT:
     player->SetRotateRight();
+    break;
+  case KEY_SPACE:
+    FireProjectile();
+    break;
+  case KEY_D:
+    // Double shot upgrade
+    if (gameState->upgrades[1].level <= 0 && upgradeTimers[0] <= 0)
+      break;
+    upgradeTimers[0] = gameState->upgrades[1].time;
+    break;
+  case KEY_L:
+    // Laser upgrade
+    // if (gameState->upgrades[3].level <= 0 && upgradeTimers[1] <= 0)
+    //   break;
+
+    upgradeTimers[1] = gameState->upgrades[3].time;
+    if (laser == nullptr)
+    {
+      laser = new Laser(player->GetTransform());
+      if (!AddGameObject(laser))
+      {
+        delete laser;
+        laser = nullptr;
+      }
+    }
+    break;
+  case KEY_H:
+    // Homing shot upgrade
+    if (gameState->upgrades[4].level <= 0 && upgradeTimers[2] <= 0)
+      break;
+    upgradeTimers[2] = gameState->upgrades[4].time;
+    break;
+  case KEY_I:
+    // Invencibility upgrade
+    if (gameState->upgrades[5].level <= 0 && upgradeTimers[3] <= 0)
+      break;
+    upgradeTimers[3] = gameState->upgrades[5].time;
+    break;
+  case KEY_S:
+    // Shield upgrade
+    if (gameState->upgrades[6].level <= 0 && upgradeTimers[4] <= 0)
+      break;
+    upgradeTimers[4] = gameState->upgrades[6].time;
+    break;
+  case KEY_T:
+    // Time slowdown upgrade
+    if (gameState->upgrades[7].level <= 0 && upgradeTimers[5] <= 0)
+      break;
+    upgradeTimers[5] = gameState->upgrades[7].time;
+    break;
+  default:
+    break;
   }
-  else if (k == KEY_SPACE)
+};
+
+void Gameplay::FireProjectile()
+{
+  Vector2 forw = player->GetForward();
+  Vector2 apex = Vector2{forw.x * 50 + centerposition.x, forw.y * 50 + centerposition.y};
+  if (upgradeTimers[0] + upgradeTimers[1] == -2) // No upgrades active, single shot
   {
-    Vector2 forw = player->GetForward();
-    Vector2 apex = Vector2{forw.x * 50 + centerposition.x, forw.y * 50 + centerposition.y};
-    // DrawCircleV(apex, PLAYER_RADIUS / 3, YELLOW);
+    // Single shot
     Projectile *posiblePro = new Projectile(apex, forw);
     if (!AddGameObject(posiblePro))
       delete posiblePro;
   }
-};
+  else if (upgradeTimers[1] <= 0 && upgradeTimers[0] > 0) // Double shot upgrade
+  {
+    // Create two projectiles with a slight offset difference
+    float offset = 0.4f; // Adjust the angle offset as needed
+    Vector2 up = player->GetUp();
+    Vector2 forw1 = forw + up * offset;
+    Vector2 forw2 = forw - up * offset;
+    Vector2 apex1 = Vector2{forw1.x * 50 + centerposition.x + up.x * offset, forw1.y * 50 + centerposition.y + up.y * offset};
+    Vector2 apex2 = Vector2{forw2.x * 50 + centerposition.x - up.x * offset, forw2.y * 50 + centerposition.y - up.y * offset};
+
+    Projectile *posiblePro1 = new Projectile(apex1, forw);
+    if (!AddGameObject(posiblePro1))
+      delete posiblePro1;
+
+    Projectile *posiblePro2 = new Projectile(apex2, forw);
+    if (!AddGameObject(posiblePro2))
+      delete posiblePro2;
+  }
+}
 
 void Gameplay::OnCollision(GameObject2D *obj1, GameObject2D *obj2)
 {
   // Handle all collisions:
-
+  //TODO: Do not allow laser objects to be destroyed
   // Non important collisions
   if ((obj1->layer == GL_PLAYER && obj2->layer == GL_PROJECTILE) ||
       (obj2->layer == GL_PLAYER && obj1->layer == GL_PROJECTILE))

@@ -80,27 +80,6 @@ void UpgradeScreen::Load(const json &in)
     int size = button.value("FontSize", 0);
     string text = button.value("Text", std::string());
     canvas.AddButton(x, y, w, h, size, text.c_str(), BLUE, ToGameplay, this);
-
-    // for (auto &obj : in["Canvas"])
-    // {
-
-    //     // float x = obj.value("x", 0.0f);
-    //     // float y = obj.value("y", 0.0f);
-    //     // float w = obj.value("width", 0.0f);
-    //     // float h = obj.value("height", 0.0f);
-    //     // int id = obj.value("id", 0);
-    //     // if (obj.value("Type", std::string()) == "ImageButton")
-    //     // {
-    //     //     pair<UpgradeScreen *, int> *upgradePair = new pair<UpgradeScreen *, int>(this, id);
-    //     //     canvas.AddImageButton(x, y, w, h, gameState->upgrades[id].iconPath.c_str(), BuyUpgrade, upgradePair);
-    //     // }
-    //     else if (obj.value("Type", std::string()) == "Button")
-    //     {
-    //         int size = obj.value("FontSize", 0);
-    //         string text = obj.value("Text", std::string());
-    //         canvas.AddButton(x, y, w, h, size, text.c_str(), BLUE, ToGameplay, this);
-    //     }
-    // }
 }
 
 void UpgradeScreen::AddUpgrade(int id)
@@ -117,14 +96,6 @@ void UpgradeScreen::AddUpgrade(int id)
     if (gameState->money < gameState->upgrades[id].cost)
     {
         TraceLog(LOG_DEBUG, "Not enough money to buy upgrade %s. Required: %d, Available: %d", gameState->upgrades[id].name.c_str(), gameState->upgrades[id].cost, gameState->money);
-        return;
-    }
-
-    if (!gameState->upgrades[id].unlocked)
-    {
-        gameState->upgrades[id].unlocked = true;
-        gameState->money -= gameState->upgrades[id].cost;
-        TraceLog(LOG_DEBUG, "Upgrade %s unlocked. Remaining money: %d", gameState->upgrades[id].name.c_str(), gameState->money);
         return;
     }
     else

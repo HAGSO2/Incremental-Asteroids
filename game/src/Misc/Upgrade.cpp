@@ -9,12 +9,10 @@ void UpgradeManager::Save(json &out) const
         upgradeJson["id"] = upgrade.id;
         upgradeJson["name"] = upgrade.name;
         upgradeJson["description"] = upgrade.description;
-        upgradeJson["x"] = upgrade.x;
-        upgradeJson["y"] = upgrade.y;
         upgradeJson["iconPath"] = upgrade.iconPath;
         upgradeJson["cost"] = upgrade.cost;
-        upgradeJson["unlocked"] = upgrade.unlocked;
         upgradeJson["level"] = upgrade.level;
+        upgradeJson["time"] = upgrade.time;
         out["upgrades"].push_back(upgradeJson);
     }
 }
@@ -27,12 +25,10 @@ void UpgradeManager::Load(const json &in)
             upgradeJson.value("id", 0),
             upgradeJson.value("name", std::string()),
             upgradeJson.value("description", std::string()),
-            upgradeJson.value("x", 0.0f),
-            upgradeJson.value("y", 0.0f),
             upgradeJson.value("iconPath", std::string()),
             upgradeJson.value("cost", 0),
-            upgradeJson.value("unlocked", false),
-            upgradeJson.value("level", 0));
+            upgradeJson.value("level", 0),
+            upgradeJson.value("time", -1));
         upgrades.push_back(upgrade);
     }
 }
