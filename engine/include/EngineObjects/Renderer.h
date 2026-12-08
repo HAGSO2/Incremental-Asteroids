@@ -17,7 +17,7 @@ public:
     virtual void UnloadObject() = 0;
     virtual void DestroyObject() = 0;
 
-    virtual vector<Vector2 *> RellevantVertices() = 0;
+    virtual vector<Vector2 *> RellevantVertices(Transform2D *object) = 0;
 };
 
 enum ShapeForm
@@ -84,15 +84,7 @@ public:
         worldVertices.clear();
     }
 
-    vector<Vector2 *> RellevantVertices() override
-    {
-        vector<Vector2 *> points = vector<Vector2 *>(worldVertices.size());
-        for (int i = 0; i < worldVertices.size(); i++)
-        {
-            points[i] = &worldVertices[i];
-        }
-        return points;
-    };
+    vector<Vector2 *> RellevantVertices(Transform2D *object) override;
 };
 
 class Shape2DLined : public Shape2D

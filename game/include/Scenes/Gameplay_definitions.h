@@ -16,12 +16,14 @@
 #define PLAYER_LIVES 5
 #define BASE_COIN_REWARD 50
 
-#define NUMBER_LAYERS 4
+#define NUMBER_LAYERS 5
 
 enum GameplayLayers
 {
     GL_NONE = 0,
     GL_PLAYER = 1 << 0,    //[1]
     GL_ASTEROID = 1 << 1,  //[2]
-    GL_PROJECTILE = 1 << 2 //[3]
+    GL_PROJECTILE = 1 << 2, //[3]
+    GL_UNBREAKABLE = 1 << 3, //[4]
+    GL_LASER = GL_PROJECTILE | GL_UNBREAKABLE, //[3] | [4]
 };

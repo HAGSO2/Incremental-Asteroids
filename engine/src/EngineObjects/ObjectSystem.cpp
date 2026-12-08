@@ -14,6 +14,7 @@ IObjectSystem::~IObjectSystem()
         if (pendingRemovals[i] != nullptr)
             delete pendingRemovals[i];
     }
+    pendingRemovals.clear();
 }
 
 // Processes the queue of objects marked for removal via save_remove().
@@ -217,16 +218,23 @@ void LayeredCollisionSystem::remove(GameObject2D *obj)
 // Once finished, it processes the deferred removal queue from the base class.
 void LayeredCollisionSystem::update()
 {
-    for (int l1 = 0; l1 < objects.size() - 1; ++l1)
+    // Both l1 and l2 are layer indices not bitmasks.
+    // Bitmask are stored in layerCollisionMask, where each bit position indicates whether
+    // collisions should be checked with another layer.
+    for (int l1 = 0; l1 < layerCollisionMask.size() - 1; ++l1)
     { // For each layer...
         if (layerCollisionMask[l1] == 0)
             continue;
         for (int l2 = l1 + 1; l2 < objects.size(); ++l2)
         { // Look at subsequent layers...
-            if ((layerCollisionMask[l1] & (1 << (l2 - 1))) != 0)
-            { // If the mask indicates that collisions should be checked...
+            uint32_t mask = layerCollisionMask[l1];
+            uint32_t bit = 1 << (l2 - 1); // The bit corresponding to layer of index l2
+            if ((mask & bit) != 0)
+            {
+                // If the mask indicates that collisions should be checked,
+                // check potential pairs of objects .
                 for (int i = 0; i < objects[l1].size(); ++i)
-                { // Check potential pairs of objects...
+                {
                     for (int j = 0; j < objects[l2].size(); ++j)
                     {
                         if (objects[l1][i]->IsColliding(objects[l2][j]))

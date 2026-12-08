@@ -23,6 +23,15 @@ class Game : public Application
     Music gameplay_music = {};
     GameState *gameState;
 
+    /********************
+     * Temporal          *
+     ********************/
+    Transform2D *laserTransform = nullptr;
+    Laser *laser = nullptr;
+    Asteroid *asteroid = nullptr;
+    SimpleCollisionSystem *collisionSystem = nullptr;
+    void OnCollision(GameObject2D *obj1, GameObject2D *obj2);
+
     Scene *gameScenes[NUMBER_OF_SCENES] = {0};
 
     // TODO: Load each scene from its own file. 

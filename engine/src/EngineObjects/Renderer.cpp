@@ -70,6 +70,20 @@ void Shape2D::UpdateObject(Transform2D *object)
     worldVertices[i].y = newY + object->position.y;
   }
 }
+
+vector<Vector2 *> Shape2D::RellevantVertices(Transform2D *object)
+{
+  switch (form)
+  {//TODO: Add more cases for other shapes if needed
+  case S_TRIANGLE:
+    return {&worldVertices[0], &worldVertices[1], &worldVertices[2]};
+  case S_LINE:
+    return {&object->position, &worldVertices[0]};
+    default:
+    return {};
+  }
+}
+
 #pragma endregion
 
 #pragma region Shape2DLined

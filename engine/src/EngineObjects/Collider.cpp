@@ -48,6 +48,7 @@ bool ShapeCollider::isColliding(Collider2D *otherC)
         else if (other->form == C_CIRCLE)
             // A circle is a point with a radius, so we can check if the line collides with the circle by checking
             // if the point of the circle is within the line's threshold.
+            //ERROR: The second point is never defined. It should be defined in the function, collider from render.
             return CheckCollisionPointLine(*otherPoints[0], *points[0], *points[1], otherPoints[1]->x);
         //TODO: Where to start: https://claude.ai/chat/f3b3e5b4-2d94-4095-8dda-949c9f7ab7f7 else if (other->form == C_RECTANGLE){}
         break;

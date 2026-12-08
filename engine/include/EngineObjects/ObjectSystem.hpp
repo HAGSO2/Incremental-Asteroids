@@ -149,9 +149,9 @@ class LayeredCollisionSystem : public IObjectSystem
     vector<vector<GameObject2D *>> objects;
 
     // A bitmask that defines collision relationships between layers.
-    // Each bit position enables or disables collision checks with another layer.
-    // The exact interpretation of these bits is defined within update() and
-    // the implementation that constructs and provides these masks.
+    // Each bit position, represents whether collisions should be checked with another layer.
+    // e.g., if layerCollisionMask[0] has its second bit set, it means that objects in layer 0
+    // should be checked for collisions with objects in layer 1.
     vector<uint32_t> layerCollisionMask;
 
 public:
@@ -171,7 +171,8 @@ public:
 
     // Removes an object from its layer, replacing it with the last element
     // in that layer's vector (if the object is not already in the last position).
-    void remove(GameObject2D *obj) override; // Checks for collisions only between pairs of layers enabled
+    void remove(GameObject2D *obj) override; 
+    // Checks for collisions only between pairs of layers enabled
     // by layerCollisionMask. Then, processes deferred removals.
     void update() override;
 
@@ -187,3 +188,21 @@ public:
     // Removes objects from all layers and clears the data structures.
     void UnloadObjects() override;
 };
+
+/*
+A object can be in multiple layers, but the collision system will only check for collisions
+between layers that are enabled in the layerCollisionMask. In those cases, the object will be
+located in the LAST layer it was added to, and its id will be the index in that layer's vector.
+example:
+#define NUMBER_LAYERS 5
+
+enum GameplayLayers
+{
+    GL_NONE = 0,
+    GL_PLAYER = 1 << 0,    //[1]
+    GL_ASTEROID = 1 << 1,  //[2]
+    GL_PROJECTILE = 1 << 2, //[3]
+    GL_UNBREAKABLE = 1 << 3, //[4]
+    GL_LASER = GL_PROJECTILE | GL_UNBREAKABLE, //[3] | [4]
+};
+*/

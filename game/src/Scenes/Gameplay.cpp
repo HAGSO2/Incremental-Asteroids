@@ -11,13 +11,19 @@ void Gameplay::Defeat()
 
 #pragma endregion
 
-#pragma region Scene Methods
+#pragma region Loop Methods
 
 // Constructor
 Gameplay::Gameplay(Music m, GameState *state)
-    : Scene(GAMEPLAY, OS_BY_LAYERS, m, NUMBER_LAYERS, {0, GL_ASTEROID, GL_PROJECTILE, 0}), scorenum(0),
+    : Scene(GAMEPLAY, OS_BY_LAYERS, m, NUMBER_LAYERS, {0, GL_ASTEROID, GL_PROJECTILE}), scorenum(0),
       livesnum(PLAYER_LIVES), gameState(state), upgradeTimers{-1, -1, -1, -1, -1, -1}
 {
+  // this mask: {0, GL_ASTEROID, GL_PROJECTILE | GL_UNBREAKABLE} means:
+  // - Layer 0 (GL_NONE) does not collide with any other layer.
+  // - Layer 1 (GL_PLAYER) collides with layer 2 (GL_ASTEROID).
+  // - Layer 2 (GL_ASTEROID) collides with layer 3 (GL_PROJECTILE) and layer 4 (GL_UNBREAKABLE).
+  // - Layer 3 (GL_PROJECTILE) does not collide with any other layer by itself.
+  // - Layer 4 (GL_UNBREAKABLE) does not collide with any other layer by itself.
   LoadFromFile();
   // canvas.AddPlainText(10, 10, 100, 30, 20, "Score: %d", &scorenum);
   // canvas.AddPlainText(10, 50, 100, 30, 20, "Lives: %d", &livesnum);
@@ -88,22 +94,21 @@ void Gameplay::UpdateScreen(double deltaTime)
           if (laser != nullptr)
           {
             EraseGameobject(laser);
-            delete laser;
             laser = nullptr;
           }
           break;
-        case 2:
-          // Homing shot upgrade expired
-          break;
-        case 3:
-          // Invincibility upgrade expired
-          break;
-        case 4:
-          // Shield upgrade expired
-          break;
-        case 5:
-          // Time slowdown upgrade expired
-          break;
+        // case 2:
+        //   // Homing shot upgrade expired
+        //   break;
+        // case 3:
+        //   // Invincibility upgrade expired
+        //   break;
+        // case 4:
+        //   // Shield upgrade expired
+        //   break;
+        // case 5:
+        //   // Time slowdown upgrade expired
+        //   break;
         default:
           break;
         }
@@ -134,6 +139,10 @@ void Gameplay::UnloadScreen()
   UnloadTexture(background->layer_1);
   UnloadTexture(background->layer_2);
 };
+
+#pragma endregion
+
+#pragma region Control methods
 
 void Gameplay::OnMouseDown()
 {
@@ -171,7 +180,7 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
     upgradeTimers[1] = gameState->upgrades[3].time;
     if (laser == nullptr)
     {
-      laser = new Laser(player->GetTransform());
+      laser = new Laser(player->GetTransform(), (GetScreenWidth()/2)*1.5f);
       if (!AddGameObject(laser))
       {
         delete laser;
@@ -208,37 +217,6 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
   }
 };
 
-void Gameplay::FireProjectile()
-{
-  Vector2 forw = player->GetForward();
-  Vector2 apex = Vector2{forw.x * 50 + centerposition.x, forw.y * 50 + centerposition.y};
-  if (upgradeTimers[0] + upgradeTimers[1] == -2) // No upgrades active, single shot
-  {
-    // Single shot
-    Projectile *posiblePro = new Projectile(apex, forw);
-    if (!AddGameObject(posiblePro))
-      delete posiblePro;
-  }
-  else if (upgradeTimers[1] <= 0 && upgradeTimers[0] > 0) // Double shot upgrade
-  {
-    // Create two projectiles with a slight offset difference
-    float offset = 0.4f; // Adjust the angle offset as needed
-    Vector2 up = player->GetUp();
-    Vector2 forw1 = forw + up * offset;
-    Vector2 forw2 = forw - up * offset;
-    Vector2 apex1 = Vector2{forw1.x * 50 + centerposition.x + up.x * offset, forw1.y * 50 + centerposition.y + up.y * offset};
-    Vector2 apex2 = Vector2{forw2.x * 50 + centerposition.x - up.x * offset, forw2.y * 50 + centerposition.y - up.y * offset};
-
-    Projectile *posiblePro1 = new Projectile(apex1, forw);
-    if (!AddGameObject(posiblePro1))
-      delete posiblePro1;
-
-    Projectile *posiblePro2 = new Projectile(apex2, forw);
-    if (!AddGameObject(posiblePro2))
-      delete posiblePro2;
-  }
-}
-
 void Gameplay::OnCollision(GameObject2D *obj1, GameObject2D *obj2)
 {
   // Handle all collisions:
@@ -273,6 +251,8 @@ void Gameplay::OnCollision(GameObject2D *obj1, GameObject2D *obj2)
   {
     scorenum += 5;
     gameState->money += BASE_COIN_REWARD;
+    if ((other->layer & GL_UNBREAKABLE )== GL_UNBREAKABLE)
+      return;
     EraseGameobject(other);
   }
 }
@@ -316,6 +296,39 @@ void Gameplay::Load(const json &in)
 
 #pragma endregion
 
+#pragma region Gameplay private methods
+
+void Gameplay::FireProjectile()
+{
+  Vector2 forw = player->GetForward();
+  Vector2 apex = Vector2{forw.x * 50 + centerposition.x, forw.y * 50 + centerposition.y};
+  if (upgradeTimers[0] + upgradeTimers[1] == -2) // No upgrades active, single shot
+  {
+    // Single shot
+    Projectile *posiblePro = new Projectile(apex, forw);
+    if (!AddGameObject(posiblePro))
+      delete posiblePro;
+  }
+  else if (upgradeTimers[1] <= 0 && upgradeTimers[0] > 0) // Double shot upgrade
+  {
+    // Create two projectiles with a slight offset difference
+    float offset = 0.4f; // Adjust the angle offset as needed
+    Vector2 up = player->GetUp();
+    Vector2 forw1 = forw + up * offset;
+    Vector2 forw2 = forw - up * offset;
+    Vector2 apex1 = Vector2{forw1.x * 50 + centerposition.x + up.x * offset, forw1.y * 50 + centerposition.y + up.y * offset};
+    Vector2 apex2 = Vector2{forw2.x * 50 + centerposition.x - up.x * offset, forw2.y * 50 + centerposition.y - up.y * offset};
+
+    Projectile *posiblePro1 = new Projectile(apex1, forw);
+    if (!AddGameObject(posiblePro1))
+      delete posiblePro1;
+
+    Projectile *posiblePro2 = new Projectile(apex2, forw);
+    if (!AddGameObject(posiblePro2))
+      delete posiblePro2;
+  }
+}
+
 void Gameplay::CreateRandomAsteroid(float screenWidth, float screenHeight,
                                     float minDistance)
 {
@@ -337,3 +350,5 @@ void Gameplay::CreateRandomAsteroid(float screenWidth, float screenHeight,
   if (!AddGameObject(posibleAst))
     delete posibleAst;
 }
+
+#pragma endregion

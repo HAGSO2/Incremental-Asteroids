@@ -13,8 +13,8 @@ bool Projectile::UpdateObject(double deltaTime, Rectangle scene)
     return Move({x, y}, scene);
 }
 
-Laser::Laser(Transform2D *t) : GameObject2D(GL_PROJECTILE, t)
+Laser::Laser(Transform2D *t, float length) : GameObject2D(GL_LASER, t)
 {
-    AddRenderer(new Shape2D(Vector2{20, 0}, RED));
+    AddRenderer(new Shape2D(Vector2{length, 0}, RED));
     AddColliderFromRenderer(C_LINE);
 };

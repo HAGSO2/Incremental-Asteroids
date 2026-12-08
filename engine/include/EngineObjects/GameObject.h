@@ -24,6 +24,7 @@ public:
 
 class GameObject2D
 {
+protected:
     Transform2D *transform;
     uint8_t hyerachialTransform = 0; // 0: No parent, 1: Has parent
     Renderer *renderer;
@@ -89,7 +90,7 @@ public:
     virtual void InitializeObject() = 0;
     void DrawObject()
     {
-        if (renderer != nullptr)
+        if (renderer != nullptr && transform != nullptr)
         {
             renderer->DrawObject(transform);
         }
@@ -114,14 +115,14 @@ public:
         renderer->UpdateObject(transform);
     }
     void AddCollider2D(ShapeColliderType type, vector<Vector2 *> otherPoints = {});
-    //TODO: In some cases the vertices are the one's rendered,
-    // but others are points key to draw primitives from that.
-    // It is important to control that
+    // TODO: In some cases the vertices are the one's rendered,
+    //  but others are points key to draw primitives from that.
+    //  It is important to control that
     void AddColliderFromRenderer(ShapeColliderType type)
     {
         if (renderer != nullptr)
         {
-            collider = new ShapeCollider(type, renderer->RellevantVertices());
+            collider = new ShapeCollider(type, renderer->RellevantVertices(transform));
         }
     }
 
