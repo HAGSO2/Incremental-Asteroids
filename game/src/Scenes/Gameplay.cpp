@@ -15,10 +15,10 @@ void Gameplay::Defeat()
 
 // Constructor
 Gameplay::Gameplay(Music m, GameState *state)
-    : Scene(GAMEPLAY, OS_BY_LAYERS, m, NUMBER_LAYERS, {0, GL_ASTEROID, GL_PROJECTILE}), scorenum(0),
+    : Scene(GAMEPLAY, OS_BY_LAYERS, m, NUMBER_LAYERS, {0, GL_ASTEROID, GL_PROJECTILE | GL_UNBREAKABLE, 0}), scorenum(0),
       livesnum(PLAYER_LIVES), gameState(state), upgradeTimers{-1, -1, -1, -1, -1, -1}
 {
-  // this mask: {0, GL_ASTEROID, GL_PROJECTILE | GL_UNBREAKABLE} means:
+  // this mask: {0, GL_ASTEROID, GL_PROJECTILE | GL_UNBREAKABLE, 0} means:
   // - Layer 0 (GL_NONE) does not collide with any other layer.
   // - Layer 1 (GL_PLAYER) collides with layer 2 (GL_ASTEROID).
   // - Layer 2 (GL_ASTEROID) collides with layer 3 (GL_PROJECTILE) and layer 4 (GL_UNBREAKABLE).
@@ -180,7 +180,7 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
     upgradeTimers[1] = gameState->upgrades[3].time;
     if (laser == nullptr)
     {
-      laser = new Laser(player->GetTransform(), (GetScreenWidth()/2)*1.5f);
+      laser = new Laser(player->GetTransform(), (GetScreenWidth() / 2) * 1.5f, 5);
       if (!AddGameObject(laser))
       {
         delete laser;
@@ -220,7 +220,7 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
 void Gameplay::OnCollision(GameObject2D *obj1, GameObject2D *obj2)
 {
   // Handle all collisions:
-  //TODO: Do not allow laser objects to be destroyed
+
   // Non important collisions
   if ((obj1->layer == GL_PLAYER && obj2->layer == GL_PROJECTILE) ||
       (obj2->layer == GL_PLAYER && obj1->layer == GL_PROJECTILE))
@@ -251,7 +251,7 @@ void Gameplay::OnCollision(GameObject2D *obj1, GameObject2D *obj2)
   {
     scorenum += 5;
     gameState->money += BASE_COIN_REWARD;
-    if ((other->layer & GL_UNBREAKABLE )== GL_UNBREAKABLE)
+    if ((other->layer & GL_UNBREAKABLE) == GL_UNBREAKABLE)
       return;
     EraseGameobject(other);
   }
@@ -327,6 +327,7 @@ void Gameplay::FireProjectile()
     if (!AddGameObject(posiblePro2))
       delete posiblePro2;
   }
+  
 }
 
 void Gameplay::CreateRandomAsteroid(float screenWidth, float screenHeight,

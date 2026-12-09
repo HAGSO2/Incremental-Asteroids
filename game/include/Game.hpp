@@ -23,20 +23,8 @@ class Game : public Application
     Music gameplay_music = {};
     GameState *gameState;
 
-    /********************
-     * Temporal          *
-     ********************/
-    Transform2D *laserTransform = nullptr;
-    Laser *laser = nullptr;
-    Asteroid *asteroid = nullptr;
-    SimpleCollisionSystem *collisionSystem = nullptr;
-    void OnCollision(GameObject2D *obj1, GameObject2D *obj2);
-
     Scene *gameScenes[NUMBER_OF_SCENES] = {0};
 
-    // TODO: Load each scene from its own file. 
-    // As it is serializable, it should be possible to load each scene from a JSON file, including its objects and properties. 
-    // This would allow for more flexibility and easier modifications without recompiling the code.
     void LoadResources();
     void UnLoadResources();
     void LoadUpgrades();

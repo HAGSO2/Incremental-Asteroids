@@ -122,7 +122,7 @@ public:
     {
         if (renderer != nullptr)
         {
-            collider = new ShapeCollider(type, renderer->RellevantVertices(transform));
+            collider = new ShapeCollider(type, renderer->RellevantVertices(transform), this);
         }
     }
 

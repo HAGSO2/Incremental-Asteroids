@@ -16,7 +16,7 @@ public:
 class Laser : public GameObject2D
 {
 public:
-    Laser(Transform2D *t, float length = 20.0f);
+    Laser(Transform2D *t, float length = 20.0f, float thickness = 1);
     ~Laser() = default;
     void InitializeObject() override {};
     bool UpdateObject(double deltaTime, Rectangle scene) override { renderer->UpdateObject(transform); return true; };

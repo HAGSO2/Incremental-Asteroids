@@ -9,10 +9,10 @@ void GameObject2D::AddCollider2D(ShapeColliderType type,
     vector<Vector2 *> points = vector<Vector2 *>(2);
     points[0] = &transform->position;
     points[1] = &transform->scale;
-    collider = new ShapeCollider(type, points);
+    collider = new ShapeCollider(type, points,this);
     return;
   }
-  collider = new ShapeCollider(type, otherPoints);
+  collider = new ShapeCollider(type, otherPoints,this);
 };
 
 GameObject2D::~GameObject2D()

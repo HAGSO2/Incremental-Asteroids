@@ -36,21 +36,22 @@ bool ShapeCollider::isColliding(Collider2D *otherC)
         else if (other->form == C_CIRCLE)
             return CheckCollisionCircleRec(*otherPoints[0], otherPoints[1]->x,
                                            Rectangle{points[0]->x, points[0]->y, points[1]->x, points[1]->y});
+        break;
     case C_CIRCLE:
         if (other->form == C_RECTANGLE)
             return CheckCollisionCircleRec(*points[0], points[1]->x,
                                            Rectangle{otherPoints[0]->x, otherPoints[0]->y, otherPoints[1]->x, otherPoints[1]->y});
         else if (other->form == C_CIRCLE)
             return CheckCollisionCircles(*points[0], points[1]->x, *otherPoints[0], otherPoints[1]->x);
+        else if (other->form == C_LINE)
+            return CheckCollisionCircleLine(*points[0], points[1]->x, *otherPoints[0], *otherPoints[1]);
+        break;
     case C_LINE:
         if (other->form == C_LINE)
             return CheckCollisionLines(*points[0], *points[1], *otherPoints[0], *otherPoints[1], nullptr);
         else if (other->form == C_CIRCLE)
-            // A circle is a point with a radius, so we can check if the line collides with the circle by checking
-            // if the point of the circle is within the line's threshold.
-            //ERROR: The second point is never defined. It should be defined in the function, collider from render.
-            return CheckCollisionPointLine(*otherPoints[0], *points[0], *points[1], otherPoints[1]->x);
-        //TODO: Where to start: https://claude.ai/chat/f3b3e5b4-2d94-4095-8dda-949c9f7ab7f7 else if (other->form == C_RECTANGLE){}
+            return CheckCollisionCircleLine(*otherPoints[0], otherPoints[1]->x, *points[0], *points[1]);
+        // TODO: Where to start: https://claude.ai/chat/f3b3e5b4-2d94-4095-8dda-949c9f7ab7f7 else if (other->form == C_RECTANGLE){}
         break;
     default:
         break;

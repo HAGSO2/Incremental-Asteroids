@@ -70,9 +70,10 @@ public:
      * @brief Constructor for LINE:
      * @param p2: The second point of the line, relative to the center position (0,0)
      * The line will be drawn from the center position (0,0) to the point p2 taking in account the transform position and rotation.
+     * @param thickness: The thicknes of the line
      * @param c: The color of the line
      */
-    Shape2D(Vector2 p2, Color c);
+    Shape2D(Vector2 p2,float thickness, Color c) ;
     Shape2D(vector<Vector2> v, Color c); // Constructor for CUSTOM shape
     ~Shape2D() override { DestroyObject(); };
     void DrawObject(Transform2D *object) override;

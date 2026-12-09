@@ -155,12 +155,18 @@ class LayeredCollisionSystem : public IObjectSystem
     vector<uint32_t> layerCollisionMask;
 
 public:
-    // Constructs the system, specifying:
-    // - numLayers: the number of layers in the storage structure.
-    // - masks: the configuration defining which layers should check for collisions with one another.
-    // - collision: a callback to be executed when a collision is detected.
+    /*
+     * @brief Constructs the system, specifying:
+     * @param numLayers: the number of layers in the storage structure.
+     * @param masks: the configuration defining which layers should check for collisions with one another.
+     * @attention To make the mask work correctly must have one less size than numLayers number.
+     * @param collision: a callback to be executed when a collision is detected.
+     * @attention Layers are checked from first to last forgetting the last one.
+     */
     LayeredCollisionSystem(size_t numLayers, vector<uint32_t> masks, function<void(GameObject2D *, GameObject2D *)> collision)
         : IObjectSystem(collision), numLayers(numLayers), layerCollisionMask(masks) {}
+
+    void DebugMask();
 
     // Releases the objects and data specific to the layer-based system.
     ~LayeredCollisionSystem() override;
@@ -171,12 +177,17 @@ public:
 
     // Removes an object from its layer, replacing it with the last element
     // in that layer's vector (if the object is not already in the last position).
-    void remove(GameObject2D *obj) override; 
+    void remove(GameObject2D *obj) override;
     // Checks for collisions only between pairs of layers enabled
     // by layerCollisionMask. Then, processes deferred removals.
     void update() override;
 
-    void Init() override { objects = vector<vector<GameObject2D *>>(numLayers); }
+    void Init() override
+    {
+        objects = vector<vector<GameObject2D *>>(numLayers);
+        layerCollisionMask.resize(numLayers - 1, 0);
+        //DebugMask();
+    }
 
     // Draws the objects by iterating through the layers in reverse order.
     void DrawObjects() override;

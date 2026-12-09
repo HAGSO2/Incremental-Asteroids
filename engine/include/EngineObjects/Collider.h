@@ -21,13 +21,16 @@ enum ShapeColliderType
     C_CUSTOM = 3
 };
 
+class GameObject2D;
+
 class ShapeCollider : public Collider2D
 {
+    GameObject2D* father;
     ShapeColliderType form;
     vector<Vector2 *> points;
 
 public:
-    ShapeCollider(ShapeColliderType form, vector<Vector2 *> points) : form(form), points(points) {};
+    ShapeCollider(ShapeColliderType form, vector<Vector2 *> points, GameObject2D* f) : form(form), points(points), father(f) {};
     // Points are expected to be destroyed outside of the collider, as they are not owned by the collider.
     ~ShapeCollider() = default;
     bool isColliding(Vector2 p) override;

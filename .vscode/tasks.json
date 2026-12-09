@@ -1,0 +1,70 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "Configure CMake",
+			"command": "cmake",
+			"args": [
+				"-S",
+				"${workspaceFolder}",
+				"-B",
+				"${workspaceFolder}/build",
+				"-DCMAKE_BUILD_TYPE=Debug"
+			],
+			"problemMatcher": []
+		},
+		{
+			"type": "shell",
+			"label": "Build Engine",
+			"command": "cmake",
+			"args": [
+				"--build",
+				"${workspaceFolder}/build",
+				"--target",
+				"engine",
+				"-j"
+			],
+			"group": "build",
+			"problemMatcher": [
+				"$gcc"
+			],
+			"dependsOn": "Configure CMake"
+		},
+		{
+			"type": "shell",
+			"label": "Build Game",
+			"command": "cmake",
+			"args": [
+				"--build",
+				"${workspaceFolder}/build",
+				"--target",
+				"testgame",
+				"-j"
+			],
+			"group": "build",
+			"problemMatcher": [
+				"$gcc"
+			],
+			"dependsOn": "Configure CMake"
+		},
+		{
+			"type": "shell",
+			"label": "Build Everything",
+			"command": "cmake",
+			"args": [
+				"--build",
+				"${workspaceFolder}/build",
+				"-j"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"dependsOn": "Configure CMake"
+		}
+	]
+}

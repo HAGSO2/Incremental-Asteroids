@@ -166,6 +166,34 @@ LayeredCollisionSystem::~LayeredCollisionSystem()
     layerCollisionMask.clear();
 };
 
+void LayeredCollisionSystem::DebugMask()
+{
+    TraceLog(LOG_DEBUG,"Objects size:%d",objects.size());
+    for(int i = 0; i < layerCollisionMask.size(); ++i){
+        TraceLog(LOG_DEBUG,"Layer:%d, value: %d",i,layerCollisionMask[i]);
+    }
+    for (int l1 = 0; l1 < layerCollisionMask.size() - 1; ++l1)
+    {
+        TraceLog(LOG_DEBUG, "Looking layer: %d", l1);
+        if (layerCollisionMask[l1] == 0){
+            TraceLog(LOG_DEBUG,"Layer: %d is set to 0",l1);
+            continue;
+        }
+        for (int l2 = l1 + 1; l2 < objects.size(); ++l2)
+        {
+            TraceLog(LOG_DEBUG, "Does layer %d collides with layer %d?", l1, l2);
+            uint32_t mask = layerCollisionMask[l1];
+            uint32_t bit = 1 << (l2 - 1);
+            TraceLog(LOG_DEBUG, "Mask(%d):%d, Mask(%d):%d", l1, mask, l2, bit);
+            TraceLog(LOG_DEBUG, "Result %d & %d = %d", mask, bit, mask & bit);
+            if ((mask & bit) != 0)
+            {
+                TraceLog(LOG_DEBUG, "Indeed!");
+            }
+        }
+    }
+}
+
 // Inserts an object into the layer corresponding to its 'layer' value.
 // The loop shifts the mask to the right and counts the shifts;
 // this counter is used as the layer index.
