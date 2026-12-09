@@ -10,6 +10,7 @@ add_library(engine STATIC
     src/ProgramFlow/Application.cpp
     src/ProgramFlow/clock.cpp
     src/ProgramFlow/ISerializable.cpp
+    src/ProgramFlow/Input.cpp
     src/EngineObjects/ObjectSystem.cpp
     
 )

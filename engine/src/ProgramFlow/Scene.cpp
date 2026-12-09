@@ -1,19 +1,19 @@
 #include "ProgramFlow/Scene.h"
 
 Scene::Scene(GameScreen gs)
-    : actualScreen(gs), finishScreen(UNKNOWN), canvas(UI()), music({0}), hasMusic(true),
+    : actualScreen(gs), finishScreen(UNKNOWN), canvas(UI()), music({0}), hasMusic(true), InputInfo({}),
       objectSystemType(OS_NONE), objectSystem(nullptr), ISerializable(GetScenePath(gs))
 {
   canvas = UI();
 }
 Scene::Scene(GameScreen gs, Music m)
-    : actualScreen(gs), finishScreen(UNKNOWN), canvas(UI()), music(m), hasMusic(true),
+    : actualScreen(gs), finishScreen(UNKNOWN), canvas(UI()), music(m), hasMusic(true), InputInfo({}),
       objectSystemType(OS_NONE), objectSystem(nullptr), ISerializable(GetScenePath(gs))
 {
   canvas = UI();
 }
 Scene::Scene(GameScreen gs, ObjectSystemType collisionSystem, Music m, int layers, vector<uint32_t> mask)
-    : actualScreen(gs), finishScreen(UNKNOWN), canvas(UI()), music(m), hasMusic(true),
+    : actualScreen(gs), finishScreen(UNKNOWN), canvas(UI()), music(m), hasMusic(true), InputInfo({}),
       objectSystemType(collisionSystem), ISerializable(GetScenePath(gs))
 {
   switch (objectSystemType)
@@ -27,10 +27,10 @@ Scene::Scene(GameScreen gs, ObjectSystemType collisionSystem, Music m, int layer
     break;
   case OS_BY_LAYERS:
     objectSystem = new LayeredCollisionSystem(layers, mask,
-                                           [this](GameObject2D *obj1, GameObject2D *obj2)
-                                           {
-                                             OnCollision(obj1, obj2);
-                                           });
+                                              [this](GameObject2D *obj1, GameObject2D *obj2)
+                                              {
+                                                OnCollision(obj1, obj2);
+                                              });
     break;
 
   default:
@@ -63,13 +63,31 @@ void Scene::InitScene()
 
 void Scene::ManageInterruptions()
 {
+  // Seeks for mouse pressed
   if (IsMouseButtonDown(0))
   {
     mousePosition = GetMousePosition();
     OnMouseDown();
   }
 
-  OnKeyPressed((KeyboardKey)GetKeyPressed());
+  // Seek for keys released
+  for(int i = 0; i < InputInfo.keyChanges.size(); i++){
+    int key = InputInfo.keyChanges[i];
+    if(IsKeyUp(key)){
+      InputInfo.keyboard[key] = 0;
+      OnKeyUp((KeyboardKey)key);
+    }
+  }
+
+  // Seek for keys down
+  int key = -1;
+  while (key != 0)
+  {
+    key = GetKeyPressed();
+    InputInfo.AddKey(key);
+    OnKeyPressed((KeyboardKey)key);
+  }
+
 };
 
 void Scene::UpdateScreen(double deltaTime)

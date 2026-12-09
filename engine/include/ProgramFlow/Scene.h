@@ -14,6 +14,7 @@
 #include "ProgramFlow/ISerializable.hpp"
 #include "ProgramFlow/GameScreen.h"
 #include "EngineObjects/UI.h"
+#include "ProgramFlow/Input.h"
 #include <raylib.h>
 
 // Represents a game scene or screen.
@@ -27,7 +28,8 @@ class Scene : public ISerializable
   // It is responsible for adding, removing, and managing the objects
   // in the scene in the most optimal way possible.
   IObjectSystem *objectSystem;
-
+  
+  InputMemory InputInfo;
 protected:
   // Identifier for the screen/scene currently being executed.
   GameScreen actualScreen;
@@ -86,6 +88,9 @@ protected:
 
   // Reaction to a key press; receives the detected key.
   virtual void OnKeyPressed(KeyboardKey) = 0;
+
+  // Reactino to key release
+  virtual void OnKeyUp(KeyboardKey) = 0;
 
   // Reaction to a collision between two game objects.
   // The pointers identify the two objects involved.

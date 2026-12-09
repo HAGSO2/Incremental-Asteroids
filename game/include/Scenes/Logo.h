@@ -28,6 +28,7 @@ public:
 	void UnloadScreen() override {};
 	void OnMouseDown() override {};
 	void OnKeyPressed(KeyboardKey key) override {};
+	void OnKeyUp(KeyboardKey) override {};
 	void OnCollision(GameObject2D *obj1, GameObject2D *obj2) override {};
 
 	void Save(json &out) const override {};

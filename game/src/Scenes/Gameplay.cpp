@@ -178,15 +178,6 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
     //   break;
 
     upgradeTimers[1] = gameState->upgrades[3].time;
-    if (laser == nullptr)
-    {
-      laser = new Laser(player->GetTransform(), (GetScreenWidth() / 2) * 1.5f, 5);
-      if (!AddGameObject(laser))
-      {
-        delete laser;
-        laser = nullptr;
-      }
-    }
     break;
   case KEY_H:
     // Homing shot upgrade
@@ -216,6 +207,23 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
     break;
   }
 };
+
+void Gameplay::OnKeyUp(KeyboardKey k)
+{
+  switch (k)
+  {
+  case KEY_SPACE:
+    if (upgradeTimers[1] > 0 && laser != nullptr)
+    {
+      EraseGameobject(laser);
+      laser = nullptr;
+    }
+    break;
+
+  default:
+    break;
+  }
+}
 
 void Gameplay::OnCollision(GameObject2D *obj1, GameObject2D *obj2)
 {
@@ -327,7 +335,14 @@ void Gameplay::FireProjectile()
     if (!AddGameObject(posiblePro2))
       delete posiblePro2;
   }
-  
+  else if (upgradeTimers[1] > 0 && laser == nullptr){
+    laser = new Laser(player->GetTransform(), (GetScreenWidth() / 2) * 1.5f, 5);
+      if (!AddGameObject(laser))
+      {
+        delete laser;
+        laser = nullptr;
+      }
+  }
 }
 
 void Gameplay::CreateRandomAsteroid(float screenWidth, float screenHeight,

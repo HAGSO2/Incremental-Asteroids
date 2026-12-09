@@ -17,6 +17,8 @@ TemplateScene::TemplateScene() : Scene(UNKNOWN)
     backgroundColor = GREEN;
 };
 
+#pragma region Loop Methods
+
 void TemplateScene::InitScene() {
     // Initialize scene elements here (e.g., load textures, set up UI, etc.)
 };
@@ -40,6 +42,10 @@ void TemplateScene::UnloadScreen() {
     // Unload scene resources here (e.g., textures, sounds, etc.)
 };
 
+#pragma endregion
+
+#pragma region Control Methods
+
 void TemplateScene::OnMouseDown()
 {
     // Handle mouse click events here (e.g., check if buttons are clicked)
@@ -52,6 +58,12 @@ void TemplateScene::OnKeyPressed(KeyboardKey k)
     canvas.UpdateKeyboard(k);
 };
 
+void TemplateScene::OnKeyUp(KeyboardKey k){
+
+}
+
 void TemplateScene::OnCollision(GameObject2D *obj1, GameObject2D *obj2)
 {
 }
+
+#pragma endregion
