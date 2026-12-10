@@ -34,7 +34,7 @@
         },
         {
             "cost": 600,
-            "description": "Fires homing missiles.",
+            "description": "Fires homing proyectiles.",
             "iconPath": "assets/textures/upgrades/Homing shot.png",
             "id": 4,
             "name": "Homing shot",

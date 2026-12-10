@@ -66,14 +66,18 @@ void Scene::ManageInterruptions()
   // Seeks for mouse pressed
   if (IsMouseButtonDown(0))
   {
-    mousePosition = GetMousePosition();
+    InputInfo.mousePosition = GetMousePosition();
+    // Handle mouse click events here (e.g., check if buttons are clicked)
+    canvas.UpdateScreen(InputInfo.mousePosition);
     OnMouseDown();
   }
 
   // Seek for keys released
-  for(int i = 0; i < InputInfo.keyChanges.size(); i++){
+  for (int i = 0; i < InputInfo.keyChanges.size(); i++)
+  {
     int key = InputInfo.keyChanges[i];
-    if(IsKeyUp(key)){
+    if (IsKeyUp(key))
+    {
       InputInfo.keyboard[key] = 0;
       OnKeyUp((KeyboardKey)key);
     }
@@ -87,7 +91,6 @@ void Scene::ManageInterruptions()
     InputInfo.AddKey(key);
     OnKeyPressed((KeyboardKey)key);
   }
-
 };
 
 void Scene::UpdateScreen(double deltaTime)

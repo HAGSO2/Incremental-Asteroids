@@ -4,6 +4,12 @@ Projectile::Projectile(Vector2 pos, Vector2 direction) : GameObject2D(GL_PROJECT
 {
     AddRenderer(new Shape2D(S_CIRCLE, PURPLE, 10));
     AddCollider2D(C_CIRCLE);
+    if(HOMING && HOMING_DIRECTIONS->size() > 0){
+        int selected_index = rand() % static_cast<int>(HOMING_DIRECTIONS->size());
+        Vector2 obj_pos = HOMING_DIRECTIONS->at(selected_index)->GetPosition();
+        direction.x = obj_pos.x - pos.x;
+        direction.y = obj_pos.y - pos.y;
+    }
 };
 
 bool Projectile::UpdateObject(double deltaTime, Rectangle scene)

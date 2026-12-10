@@ -42,8 +42,6 @@ void UpgradeScreen::UnloadScreen() {
 
 void UpgradeScreen::OnMouseDown()
 {
-    // Handle mouse click events here (e.g., check if buttons are clicked)
-    canvas.UpdateScreen(mousePosition);
 };
 
 void UpgradeScreen::OnKeyPressed(KeyboardKey k)

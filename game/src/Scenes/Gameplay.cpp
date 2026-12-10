@@ -32,6 +32,10 @@ Gameplay::Gameplay(Music m, GameState *state)
   float h = GetScreenHeight();
   float w = GetScreenWidth();
   centerposition = {w / 2.0f, h / 2.0f};
+  Asteroid::CENTER_POSITION = centerposition;
+  Asteroid::BASE_SPEED = DEFAULT_SPEED;
+  Projectile::HOMING = false;
+  Projectile::HOMING_DIRECTIONS = ((LayeredCollisionSystem *)objectSystem)->GetLayer(2);
 };
 
 void Gameplay::InitScene()
@@ -97,18 +101,20 @@ void Gameplay::UpdateScreen(double deltaTime)
             laser = nullptr;
           }
           break;
-        // case 2:
-        //   // Homing shot upgrade expired
-        //   break;
+        case 2:
+          // Homing shot upgrade expired
+          Projectile::HOMING = false;
+          break;
         // case 3:
         //   // Invincibility upgrade expired
         //   break;
         // case 4:
         //   // Shield upgrade expired
         //   break;
-        // case 5:
-        //   // Time slowdown upgrade expired
-        //   break;
+        case 5:
+          // Time slowdown upgrade expired
+          Asteroid::Accelerate();
+          break;
         default:
           break;
         }
@@ -144,10 +150,7 @@ void Gameplay::UnloadScreen()
 
 #pragma region Control methods
 
-void Gameplay::OnMouseDown()
-{
-  // Handle mouse click events here (e.g., check if buttons are clicked)
-  canvas.UpdateScreen(mousePosition);
+void Gameplay::OnMouseDown() {
 };
 
 void Gameplay::OnKeyPressed(KeyboardKey k)
@@ -174,16 +177,16 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
     break;
   case KEY_L:
     // Laser upgrade
-    // if (gameState->upgrades[3].level <= 0 && upgradeTimers[1] <= 0)
-    //   break;
-
-    upgradeTimers[1] = gameState->upgrades[3].time;
+    if (gameState->upgrades[1].level <= 0 && upgradeTimers[1] <= 0)
+      upgradeTimers[1] = gameState->upgrades[3].time;
     break;
   case KEY_H:
     // Homing shot upgrade
     if (gameState->upgrades[4].level <= 0 && upgradeTimers[2] <= 0)
-      break;
-    upgradeTimers[2] = gameState->upgrades[4].time;
+    {
+      Projectile::HOMING = true;
+      upgradeTimers[2] = gameState->upgrades[4].time;
+    }
     break;
   case KEY_I:
     // Invencibility upgrade
@@ -202,6 +205,7 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
     if (gameState->upgrades[7].level <= 0 && upgradeTimers[5] <= 0)
       break;
     upgradeTimers[5] = gameState->upgrades[7].time;
+    Asteroid::Slow();
     break;
   default:
     break;
@@ -335,13 +339,14 @@ void Gameplay::FireProjectile()
     if (!AddGameObject(posiblePro2))
       delete posiblePro2;
   }
-  else if (upgradeTimers[1] > 0 && laser == nullptr){
+  else if (upgradeTimers[1] > 0 && laser == nullptr)
+  {
     laser = new Laser(player->GetTransform(), (GetScreenWidth() / 2) * 1.5f, 5);
-      if (!AddGameObject(laser))
-      {
-        delete laser;
-        laser = nullptr;
-      }
+    if (!AddGameObject(laser))
+    {
+      delete laser;
+      laser = nullptr;
+    }
   }
 }
 
@@ -359,10 +364,10 @@ void Gameplay::CreateRandomAsteroid(float screenWidth, float screenHeight,
   } while (Vector2Distance(position, centerposition) < minDistance);
 
   float radius = 10.0f + static_cast<float>(rand() % 21);
-  int speed = 50 + rand() % 5;
+  float speed = rand() % 5;
 
   // Add the object if posible
-  Asteroid *posibleAst = new Asteroid(speed, centerposition, position, {radius, radius});
+  Asteroid *posibleAst = new Asteroid(speed, position, {radius, radius});
   if (!AddGameObject(posibleAst))
     delete posibleAst;
 }

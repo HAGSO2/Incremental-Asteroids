@@ -22,22 +22,22 @@
 // the operations that each specific scene must implement.
 class Scene : public ISerializable
 {
+
+protected:
   // Type of object system used by this scene.
   ObjectSystemType objectSystemType;
   // System that manages the objects belonging to the scene.
   // It is responsible for adding, removing, and managing the objects
   // in the scene in the most optimal way possible.
   IObjectSystem *objectSystem;
-  
-  InputMemory InputInfo;
-protected:
   // Identifier for the screen/scene currently being executed.
   GameScreen actualScreen;
   // Scene to transition to when this one ends or a change is requested.
   GameScreen finishScreen;
 
+  InputMemory InputInfo;
   // Last known mouse position, expressed as 2D coordinates.
-  Vector2 mousePosition;
+  // Vector2 mousePosition;
 
   // Canvas or graphical interface context associated with this scene.
   UI canvas;

@@ -186,7 +186,7 @@ public:
     {
         objects = vector<vector<GameObject2D *>>(numLayers);
         layerCollisionMask.resize(numLayers - 1, 0);
-        //DebugMask();
+        // DebugMask();
     }
 
     // Draws the objects by iterating through the layers in reverse order.
@@ -198,6 +198,8 @@ public:
 
     // Removes objects from all layers and clears the data structures.
     void UnloadObjects() override;
+
+    vector<GameObject2D *> *GetLayer(int index) { return &objects[index]; }
 };
 
 /*

@@ -18,8 +18,6 @@ void Tittle::UpdateScreen(double deltaTime)
 
 void Tittle::OnMouseDown()
 {
-    // Handle mouse click events here (e.g., check if buttons are clicked)
-    canvas.UpdateScreen(mousePosition);
 };
 
 void Tittle::DrawScreen()
