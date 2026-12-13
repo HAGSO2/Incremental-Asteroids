@@ -1,19 +1,22 @@
 #include "GameObjects/Projectile.h"
 
-Projectile::Projectile(Vector2 pos, Vector2 direction) : GameObject2D(GL_PROJECTILE, pos), direction(direction)
+Projectile::Projectile(Vector2 pos, Vector2 direction) : GameObject2D(GL_PROJECTILE, pos), direction(direction), target(nullptr)
 {
     AddRenderer(new Shape2D(S_CIRCLE, PURPLE, 10));
     AddCollider2D(C_CIRCLE);
     if(HOMING && HOMING_DIRECTIONS->size() > 0){
         int selected_index = rand() % static_cast<int>(HOMING_DIRECTIONS->size());
-        Vector2 obj_pos = HOMING_DIRECTIONS->at(selected_index)->GetPosition();
-        direction.x = obj_pos.x - pos.x;
-        direction.y = obj_pos.y - pos.y;
+        target = HOMING_DIRECTIONS->at(selected_index);
     }
 };
 
 bool Projectile::UpdateObject(double deltaTime, Rectangle scene)
 {
+    if(HOMING && HOMING_DIRECTIONS->size() > 0){
+        Vector2 obj_pos = target->GetPosition();
+        direction.x = obj_pos.x - transform->position.x;
+        direction.y = obj_pos.y - transform->position.y;
+    }
     float x = direction.x * PROYECTILE_SPEED * deltaTime;
     float y = direction.y * PROYECTILE_SPEED * deltaTime;
     return Move({x, y}, scene);

@@ -4,11 +4,10 @@
 
 class Asteroid : public GameObject2D
 {
+    static float BASE_SPEED;
     float speed;
 
 public:
-    static float BASE_SPEED;
-    static Vector2 CENTER_POSITION;
 
     Asteroid(float speed, Vector2 initpos, Vector2 scale);
     ~Asteroid() = default;

@@ -23,9 +23,13 @@
 enum GameplayLayers
 {
     GL_NONE = 0,
-    GL_PLAYER = 1 << 0,    //[1]
-    GL_ASTEROID = 1 << 1,  //[2]
-    GL_PROJECTILE = 1 << 2, //[3]
-    GL_UNBREAKABLE = 1 << 3, //[4]
+    GL_PLAYER = 1 << 0,                        //[1]
+    GL_ASTEROID = 1 << 1,                      //[2]
+    GL_PROJECTILE = 1 << 2,                    //[3]
+    GL_UNBREAKABLE = 1 << 3,                   //[4]
     GL_LASER = GL_PROJECTILE | GL_UNBREAKABLE, //[3] | [4]
 };
+
+static bool HOMING;
+static vector<GameObject2D *> *HOMING_DIRECTIONS;
+static Vector2 CENTER_POSITION;

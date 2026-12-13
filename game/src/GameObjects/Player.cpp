@@ -52,6 +52,18 @@ bool Player::UpdateObject(double deltaTime, Rectangle scene)
     return true;
 };
 
+void Player::MakeInvencible(bool flick){
+    if(flick) // Invencible
+    {
+        ((Shape2D*)renderer)->ChangeColor(PURPLE);
+        layer += GL_UNBREAKABLE;
+    }
+    else{
+        ((Shape2D*)renderer)->ChangeColor(BLACK);
+        layer -= GL_UNBREAKABLE;
+    }
+}
+
 // void Player::Draw()
 // {
 //     playerSprite.DrawObject();

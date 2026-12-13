@@ -2,6 +2,8 @@
 #include <raymath.h>
 #include "GameObjects/Asteroid.h"
 
+float Asteroid::BASE_SPEED = DEFAULT_SPEED;
+
 Asteroid::Asteroid(float speed, Vector2 initpos, Vector2 scale) : GameObject2D(GL_ASTEROID, initpos, 0, scale), speed(speed)
 {
     AddRenderer(new Shape2DLined(S_CIRCLE, BLACK, scale.x, WHITE, 1));

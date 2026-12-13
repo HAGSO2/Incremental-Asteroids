@@ -73,7 +73,7 @@ public:
      * @param thickness: The thicknes of the line
      * @param c: The color of the line
      */
-    Shape2D(Vector2 p2,float thickness, Color c) ;
+    Shape2D(Vector2 p2, float thickness, Color c);
     Shape2D(vector<Vector2> v, Color c); // Constructor for CUSTOM shape
     ~Shape2D() override { DestroyObject(); };
     void DrawObject(Transform2D *object) override;
@@ -84,6 +84,7 @@ public:
         localVertices.clear();
         worldVertices.clear();
     }
+    void ChangeColor(Color c) { color = c; }
 
     vector<Vector2 *> RellevantVertices(Transform2D *object) override;
 };

@@ -5,10 +5,9 @@
 class Projectile : public GameObject2D
 {
     Vector2 direction;
+    GameObject2D* target;
 
 public:
-    static bool HOMING;
-    static vector<GameObject2D *> *HOMING_DIRECTIONS;
     Projectile(Vector2 pos, Vector2 direction);
     ~Projectile() = default;
     void InitializeObject() override {};

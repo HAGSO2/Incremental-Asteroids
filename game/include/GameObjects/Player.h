@@ -21,6 +21,8 @@ public:
     float GetSize() { return PLAYER_RADIUS; }; // Assuming square shape for simplicity
     void SetRotateLeft() { rotateLeft = true; }
     void SetRotateRight() { rotateRight = true; }
+
+    void MakeInvencible(bool flick);
     // void ScorePoint() { score++; }
     // int GetScore() { return score; }
     // int GetHealth() { return health; }
