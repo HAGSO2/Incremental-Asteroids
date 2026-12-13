@@ -164,7 +164,7 @@ public:
      * @attention Layers are checked from first to last forgetting the last one.
      */
     LayeredCollisionSystem(size_t numLayers, vector<uint32_t> masks, function<void(GameObject2D *, GameObject2D *)> collision)
-        : IObjectSystem(collision), numLayers(numLayers), layerCollisionMask(masks) {}
+        : IObjectSystem(collision), numLayers(numLayers), layerCollisionMask(masks), objects(vector<vector<GameObject2D*>>(numLayers,vector<GameObject2D*>())) {}
 
     void DebugMask();
 
@@ -184,7 +184,6 @@ public:
 
     void Init() override
     {
-        objects = vector<vector<GameObject2D *>>(numLayers);
         layerCollisionMask.resize(numLayers - 1, 0);
         // DebugMask();
     }

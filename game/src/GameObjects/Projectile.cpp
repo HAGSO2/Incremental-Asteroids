@@ -1,5 +1,8 @@
 #include "GameObjects/Projectile.h"
 
+bool Projectile::HOMING = false;
+vector<GameObject2D*>* Projectile::HOMING_DIRECTIONS = nullptr;
+
 Projectile::Projectile(Vector2 pos, Vector2 direction) : GameObject2D(GL_PROJECTILE, pos), direction(direction), target(nullptr)
 {
     AddRenderer(new Shape2D(S_CIRCLE, PURPLE, 10));

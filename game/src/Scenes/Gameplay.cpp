@@ -32,8 +32,9 @@ Gameplay::Gameplay(Music m, GameState *state)
   float h = GetScreenHeight();
   float w = GetScreenWidth();
   centerposition = {w / 2.0f, h / 2.0f};
-  CENTER_POSITION = centerposition;
-  HOMING = false;
+
+  Asteroid::SetCenterPosition(centerposition);
+  Projectile::SetHomingDirections(((LayeredCollisionSystem *)objectSystem)->GetLayer(GL_ASTEROID));
 };
 
 void Gameplay::InitScene()
@@ -55,7 +56,6 @@ void Gameplay::InitScene()
   SetOffscreenShape();
   SetOffscreenOffset(20);
 
-  HOMING_DIRECTIONS = ((LayeredCollisionSystem *)objectSystem)->GetLayer(2);
   player = new Player(centerposition);
   livesnum = PLAYER_LIVES;
   AddGameObject(player);
@@ -102,7 +102,7 @@ void Gameplay::UpdateScreen(double deltaTime)
           break;
         case 2:
           // Homing shot upgrade expired
-          HOMING = false;
+          Projectile::SetHomingShots(false);
           break;
         case 3:
           // Invincibility upgrade expired
@@ -172,8 +172,7 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
   case KEY_D:
     // Double shot upgrade
     if (gameState->upgrades[1].level <= 0 && upgradeTimers[0] <= 0)
-      break;
-    upgradeTimers[0] = gameState->upgrades[1].time;
+      upgradeTimers[0] = gameState->upgrades[1].time;
     break;
   case KEY_L:
     // Laser upgrade
@@ -184,16 +183,17 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
     // Homing shot upgrade
     if (gameState->upgrades[4].level <= 0 && upgradeTimers[2] <= 0)
     {
-      HOMING = true;
+      Projectile::SetHomingShots(true);
       upgradeTimers[2] = gameState->upgrades[4].time;
     }
     break;
   case KEY_I:
     // Invencibility upgrade
     if (gameState->upgrades[5].level <= 0 && upgradeTimers[3] <= 0)
-      break;
-    upgradeTimers[3] = gameState->upgrades[5].time;
-    player->MakeInvencible(true);
+    {
+      upgradeTimers[3] = gameState->upgrades[5].time;
+      player->MakeInvencible(true);
+    }
     break;
   case KEY_S:
     // Shield upgrade

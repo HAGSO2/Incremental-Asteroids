@@ -3,6 +3,7 @@
 #include "GameObjects/Asteroid.h"
 
 float Asteroid::BASE_SPEED = DEFAULT_SPEED;
+Vector2 Asteroid::CENTER_POSITION = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
 
 Asteroid::Asteroid(float speed, Vector2 initpos, Vector2 scale) : GameObject2D(GL_ASTEROID, initpos, 0, scale), speed(speed)
 {

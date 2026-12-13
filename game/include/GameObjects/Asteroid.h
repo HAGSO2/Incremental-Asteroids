@@ -5,6 +5,7 @@
 class Asteroid : public GameObject2D
 {
     static float BASE_SPEED;
+    static Vector2 CENTER_POSITION;
     float speed;
 
 public:
@@ -16,4 +17,5 @@ public:
 
     static void Slow() { BASE_SPEED -= SPEED_SLOW; };
     static void Accelerate() { BASE_SPEED += SPEED_SLOW; };
+    static void SetCenterPosition(Vector2 vec) {CENTER_POSITION = vec;}
 };

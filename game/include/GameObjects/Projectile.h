@@ -4,14 +4,19 @@
 
 class Projectile : public GameObject2D
 {
+    static bool HOMING;
+    static vector<GameObject2D *> *HOMING_DIRECTIONS;
     Vector2 direction;
-    GameObject2D* target;
+    GameObject2D *target;
 
 public:
     Projectile(Vector2 pos, Vector2 direction);
     ~Projectile() = default;
     void InitializeObject() override {};
     bool UpdateObject(double deltaTime, Rectangle scene) override;
+
+    static void SetHomingShots(bool flick) { HOMING = flick; }
+    static void SetHomingDirections(vector<GameObject2D *> *pointer) { HOMING_DIRECTIONS = pointer; }
 };
 
 class Laser : public GameObject2D

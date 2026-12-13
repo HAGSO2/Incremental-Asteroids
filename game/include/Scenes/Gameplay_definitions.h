@@ -29,7 +29,3 @@ enum GameplayLayers
     GL_UNBREAKABLE = 1 << 3,                   //[4]
     GL_LASER = GL_PROJECTILE | GL_UNBREAKABLE, //[3] | [4]
 };
-
-static bool HOMING;
-static vector<GameObject2D *> *HOMING_DIRECTIONS;
-static Vector2 CENTER_POSITION;
