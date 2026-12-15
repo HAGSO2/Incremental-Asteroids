@@ -25,7 +25,8 @@ class Gameplay : public Scene
     Background *background = nullptr; // Background structure to hold background images and their properties
     Vector2 centerposition;           // Center point for spawning asteroids
     Player *player;
-    Laser *laser = nullptr; // Pointer to the laser object, if active
+    Laser *laser;
+    GameObject2D *shield;
 
     float asteroidSpawnTimer = 0.0f; // Timer to control asteroid spawning
 

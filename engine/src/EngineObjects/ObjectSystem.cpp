@@ -168,15 +168,17 @@ LayeredCollisionSystem::~LayeredCollisionSystem()
 
 void LayeredCollisionSystem::DebugMask()
 {
-    TraceLog(LOG_DEBUG,"Objects size:%d",objects.size());
-    for(int i = 0; i < layerCollisionMask.size(); ++i){
-        TraceLog(LOG_DEBUG,"Layer:%d, value: %d",i,layerCollisionMask[i]);
+    TraceLog(LOG_DEBUG, "Objects size:%d", objects.size());
+    for (int i = 0; i < layerCollisionMask.size(); ++i)
+    {
+        TraceLog(LOG_DEBUG, "Layer:%d, value: %d", i, layerCollisionMask[i]);
     }
     for (int l1 = 0; l1 < layerCollisionMask.size() - 1; ++l1)
     {
         TraceLog(LOG_DEBUG, "Looking layer: %d", l1);
-        if (layerCollisionMask[l1] == 0){
-            TraceLog(LOG_DEBUG,"Layer: %d is set to 0",l1);
+        if (layerCollisionMask[l1] == 0)
+        {
+            TraceLog(LOG_DEBUG, "Layer: %d is set to 0", l1);
             continue;
         }
         for (int l2 = l1 + 1; l2 < objects.size(); ++l2)
@@ -228,6 +230,8 @@ void LayeredCollisionSystem::remove(GameObject2D *obj)
         layer++;
         laux = laux >> 1;
     };
+    if (idx > objects[layer].size())
+        return;
     uint32_t last = (uint32_t)objects[layer].size() - 1;
     if (idx != last)
     {

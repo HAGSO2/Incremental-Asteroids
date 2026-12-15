@@ -16,7 +16,8 @@ void Gameplay::Defeat()
 // Constructor
 Gameplay::Gameplay(Music m, GameState *state)
     : Scene(GAMEPLAY, OS_BY_LAYERS, m, NUMBER_LAYERS, {0, GL_ASTEROID, GL_PROJECTILE | GL_UNBREAKABLE, 0}), scorenum(0),
-      livesnum(PLAYER_LIVES), gameState(state), upgradeTimers{-1, -1, -1, -1, -1, -1}
+      livesnum(PLAYER_LIVES), gameState(state), upgradeTimers{-1, -1, -1, -1, -1, -1}, laser(nullptr), shield(nullptr),
+      background(new Background(BACKGROUND_1, BACKGROUND_2)), centerposition({GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f})
 {
   // this mask: {0, GL_ASTEROID, GL_PROJECTILE | GL_UNBREAKABLE, 0} means:
   // - Layer 0 (GL_NONE) does not collide with any other layer.
@@ -25,13 +26,6 @@ Gameplay::Gameplay(Music m, GameState *state)
   // - Layer 3 (GL_PROJECTILE) does not collide with any other layer by itself.
   // - Layer 4 (GL_UNBREAKABLE) does not collide with any other layer by itself.
   LoadFromFile();
-  // canvas.AddPlainText(10, 10, 100, 30, 20, "Score: %d", &scorenum);
-  // canvas.AddPlainText(10, 50, 100, 30, 20, "Lives: %d", &livesnum);
-  backgroundColor = GRAY;
-  background = new Background(BACKGROUND_1, BACKGROUND_2);
-  float h = GetScreenHeight();
-  float w = GetScreenWidth();
-  centerposition = {w / 2.0f, h / 2.0f};
 
   Asteroid::SetCenterPosition(centerposition);
   Projectile::SetHomingDirections(((LayeredCollisionSystem *)objectSystem)->GetLayer(GL_ASTEROID));
@@ -108,9 +102,14 @@ void Gameplay::UpdateScreen(double deltaTime)
           // Invincibility upgrade expired
           player->MakeInvencible(false);
           break;
-        // case 4:
-        //   // Shield upgrade expired
-        //   break;
+        case 4:
+          // Shield upgrade expired
+          if (shield != nullptr)
+          {
+            EraseGameobject(shield);
+            shield = nullptr;
+          }
+          break;
         case 5:
           // Time slowdown upgrade expired
           Asteroid::Accelerate();
@@ -148,7 +147,7 @@ void Gameplay::UnloadScreen()
 
 #pragma endregion
 
-#pragma region Control methods
+#pragma region Interruptions methods
 
 void Gameplay::OnMouseDown() {
 };
@@ -198,8 +197,15 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
   case KEY_S:
     // Shield upgrade
     if (gameState->upgrades[6].level <= 0 && upgradeTimers[4] <= 0)
-      break;
-    upgradeTimers[4] = gameState->upgrades[6].time;
+    {
+      shield = new Shield(centerposition, ASTEROID_MIN_DISTANCE - 5);
+      if (!AddGameObject(shield))
+      {
+        delete shield;
+        shield = nullptr;
+      }
+      upgradeTimers[2] = gameState->upgrades[4].time;
+    }
     break;
   case KEY_T:
     // Time slowdown upgrade
@@ -260,7 +266,7 @@ void Gameplay::OnCollision(GameObject2D *obj1, GameObject2D *obj2)
 
   if (other->layer == GL_PLAYER)
     livesnum--;
-  else
+  else if ((other->layer & GL_PROJECTILE) == GL_PROJECTILE)
   {
     scorenum += 5;
     gameState->money += BASE_COIN_REWARD;
@@ -364,7 +370,7 @@ void Gameplay::CreateRandomAsteroid(float screenWidth, float screenHeight,
                 static_cast<float>(rand() % static_cast<int>(screenHeight))};
   } while (Vector2Distance(position, centerposition) < minDistance);
 
-  float radius = 10.0f + static_cast<float>(rand() % 21);
+  float radius = ASTEROID_MIN_SIZE + static_cast<float>(rand() % ASTEROID_MAX_VARIATION);
   float speed = rand() % 5;
 
   // Add the object if posible

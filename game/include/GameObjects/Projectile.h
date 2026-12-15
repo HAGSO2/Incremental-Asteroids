@@ -31,3 +31,12 @@ public:
         return true;
     };
 };
+
+class Shield : public GameObject2D
+{
+public:
+    Shield(Vector2 pos, float radius);
+    ~Shield() = default;
+    void InitializeObject() override {};
+    bool UpdateObject(double deltaTime, Rectangle scene) override { return true; };
+};
