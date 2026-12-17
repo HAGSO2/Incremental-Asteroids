@@ -1,6 +1,5 @@
 #include "EngineObjects/GameObject.h"
 #include "Scenes/Gameplay_definitions.h"
-#include <cmath>
 
 class Player : public GameObject2D
 {

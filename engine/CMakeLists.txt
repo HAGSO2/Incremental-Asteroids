@@ -12,6 +12,7 @@ add_library(engine STATIC
     src/ProgramFlow/ISerializable.cpp
     src/ProgramFlow/Input.cpp
     src/EngineObjects/ObjectSystem.cpp
+    src/EngineObjects/MultiTexture.cpp
     
 )
 

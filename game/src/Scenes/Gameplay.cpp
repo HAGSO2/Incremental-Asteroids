@@ -17,7 +17,8 @@ void Gameplay::Defeat()
 Gameplay::Gameplay(Music m, GameState *state)
     : Scene(GAMEPLAY, OS_BY_LAYERS, m, NUMBER_LAYERS, {0, GL_ASTEROID, GL_PROJECTILE | GL_UNBREAKABLE, 0}), scorenum(0),
       livesnum(PLAYER_LIVES), gameState(state), upgradeTimers{-1, -1, -1, -1, -1, -1}, laser(nullptr), shield(nullptr),
-      background(new Background(BACKGROUND_1, BACKGROUND_2)), centerposition({GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f})
+      background{new MultiTexture(BACKGROUND_1, WHITE), new MultiTexture(BACKGROUND_2, WHITE)},
+      centerposition({GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f})
 {
   // this mask: {0, GL_ASTEROID, GL_PROJECTILE | GL_UNBREAKABLE, 0} means:
   // - Layer 0 (GL_NONE) does not collide with any other layer.
@@ -37,14 +38,12 @@ void Gameplay::InitScene()
                       // initialization tasks
   // Initialize scene elements here (e.g., load textures, set up UI, etc.)
   // Load background images
-  Image bck1 = LoadImage(background->path_1.c_str());
-  Image bck2 = LoadImage(background->path_2.c_str());
-  // Set background structure
-  background->layer_1 = LoadTextureFromImage(bck1);
-  background->layer_2 = LoadTextureFromImage(bck2);
-  background->size_2 = {(float)bck2.width, (float)bck2.height};
-  UnloadImage(bck1);
-  UnloadImage(bck2);
+  int dim[2] = {GetScreenWidth(), GetScreenHeight()};
+  background[0]->Initialize(dim);
+  background[0]->SetSpeed(-12.0f);
+  background[1]->Initialize(dim);
+  background[1]->SetAlpha(0.3f);
+  background[1]->SetSpeed(12.0f);
 
   // Set screen limits, 20 units out of visible screen
   SetOffscreenShape();
@@ -59,6 +58,9 @@ void Gameplay::UpdateScreen(double deltaTime)
 {
   // Update base scene logic (e.g., handle input, update UI, etc.)
   Scene::UpdateScreen(deltaTime);
+
+  background[0]->Update(deltaTime);
+  background[1]->Update(deltaTime);
 
   // Defeat condition
   if (livesnum < 0)
@@ -124,15 +126,9 @@ void Gameplay::UpdateScreen(double deltaTime)
 
 void Gameplay::DrawScreen()
 {
-  // Draw the title screen elements here (e.g., background, title text, buttons,
-  // etc.) Background DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(),
-  // backgroundColor);
-  DrawTexture(background->layer_1, 0, 0, WHITE);
-  DrawTexture(background->layer_2, 0, 0, Fade(WHITE, 0.3f));
-  DrawTexture(background->layer_2, background->size_2.x, 0, Fade(WHITE, 0.3f));
-  DrawTexture(background->layer_2, 0, background->size_2.y, Fade(WHITE, 0.3f));
-  DrawTexture(background->layer_2, background->size_2.x, background->size_2.y,
-              Fade(WHITE, 0.3f));
+  // Draw the title screen elements here (e.g., background, title text, buttons, etc.)
+  background[0]->Draw();
+  background[1]->Draw();
   // Draw IU and gameobjects;
   Scene::DrawScreen();
 };
@@ -141,8 +137,8 @@ void Gameplay::UnloadScreen()
 {
   Scene::UnloadScreen();
   // Unload scene resources here (e.g., textures, sounds, etc.)
-  UnloadTexture(background->layer_1);
-  UnloadTexture(background->layer_2);
+  background[0]->Unload();
+  background[1]->Unload();
 };
 
 #pragma endregion

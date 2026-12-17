@@ -1,4 +1,5 @@
 #include "ProgramFlow/Scene.h"
+#include "EngineObjects/MultiTexture.h"
 #include "AssetsPath.hpp"
 #include "Scenes/Gameplay_definitions.h"
 #include "GameObjects/Player.h"
@@ -6,23 +7,24 @@
 #include "GameObjects/Asteroid.h"
 #include "GameState.h"
 
-struct Background
+/*struct Background
 {
-    string path_1;
-    Texture2D layer_1;
-    Vector2 position_1;
-    string path_2;
-    Texture2D layer_2;
-    Vector2 position_2;
-    Vector2 size_2;
-    Background(const std::string p1, const std::string p2) : path_1(p1), path_2(p2), layer_1{0}, position_1{0, 0}, layer_2{0}, position_2{0, 0}, size_2{0, 0} {}
-};
+    //string path_1;
+    // Texture2D layer_1;
+    // Vector2 position_1;
+    //string path_2;
+    // Texture2D layer_2;
+    // Vector2 position_2;
+    // Vector2 size_2;
+    //Background(const std::string p1, const std::string p2) : path_1(p1), path_2(p2), layer_1{0}, position_1{0, 0}, layer_2{0}, position_2{0, 0}, size_2{0, 0} {}
+};*/
 
 class Gameplay : public Scene
 {
     GameState *gameState; // Store the game state, including upgrades and money
 
-    Background *background = nullptr; // Background structure to hold background images and their properties
+    //Background *background = nullptr; // Background structure to hold background images and their properties
+    MultiTexture *background[2];
     Vector2 centerposition;           // Center point for spawning asteroids
     Player *player;
     Laser *laser;

@@ -17,23 +17,23 @@ void GameObject2D::AddCollider2D(ShapeColliderType type,
 
 GameObject2D::~GameObject2D()
 {
-  TraceLog(LOG_DEBUG, "Deleting collider");
+  //TraceLog(LOG_DEBUG, "Deleting collider");
   if (collider != nullptr){
     delete collider;
     collider = nullptr;
   }
-  TraceLog(LOG_DEBUG, "Deleting renderer");
+  //TraceLog(LOG_DEBUG, "Deleting renderer");
   if (renderer != nullptr){
     delete renderer;
     renderer = nullptr;
   }
   if (hyerachialTransform == 0)
   {
-    TraceLog(LOG_DEBUG, "Deleting transform");
+    //TraceLog(LOG_DEBUG, "Deleting transform");
     delete transform;
   }
   else{
-    TraceLog(LOG_DEBUG, "Not deleting transform because it has a parent");
+    //TraceLog(LOG_DEBUG, "Not deleting transform because it has a parent");
     transform = nullptr;
   }
 };
