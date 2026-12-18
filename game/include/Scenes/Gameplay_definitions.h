@@ -2,7 +2,12 @@
 
 #define PROYECTILE_SPEED 300
 #define PLAYER_RADIUS 50.0f
+#define UPGRADE_TIMER_X 350
+#define UPGRADE_TIMER_Y 130
+#define UPGRADE_TIMER_DIM 200
+#define UPGRADE_TIMER_RADIUS 15
 
+/* Used only on early versions
 #define MAX_ASTEROID 70.0f
 #define MAX_PROYECTILES 20
 
@@ -10,7 +15,7 @@
 // before the game starts to lag. This is because the collision detection algorithm checks each projectile against each asteroid,
 // resulting in a total of 70 x 20 = 1400 collision checks per frame (in the worst case). If the number of asteroids or projectiles exceeds these limits,
 // the game may experience performance issues due to the increased number of collision checks required.
-
+*/
 #define ASTEROID_SPAWN_INTERVAL 2.0f
 #define ASTEROID_MIN_DISTANCE 150.0f
 #define ASTEROID_MIN_SIZE 10.0f

@@ -23,17 +23,13 @@ class Gameplay : public Scene
 {
     GameState *gameState; // Store the game state, including upgrades and money
 
-    //Background *background = nullptr; // Background structure to hold background images and their properties
-    MultiTexture *background[2];
-    Vector2 centerposition;           // Center point for spawning asteroids
+    MultiTexture *background[2];        // Background structure to hold background images and their properties
+    Vector2 centerposition;             // Center point for spawning asteroids
     Player *player;
     Laser *laser;
     GameObject2D *shield;
 
     float asteroidSpawnTimer = 0.0f; // Timer to control asteroid spawning
-
-    // vector<Projectile *> projectiles; // Store active projectiles
-    // vector<Asteroid *> asteroids;     // Store active asteroids
 
     int scorenum; // Store the score text to display on the screen
     int livesnum; // Store the lives text to display on the screen

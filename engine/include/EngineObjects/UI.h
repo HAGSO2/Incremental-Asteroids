@@ -10,6 +10,7 @@ using namespace std;
 class UIElement
 {
 protected:
+    Vector2 center;
     Rectangle area;
 
 public:
@@ -42,6 +43,9 @@ public:
     void AddImageButton(float x, float y, float width, float height, const char *imagePath, void (*Func)(void *), void *miptrs);
     void AddTextBox(float x, float y, float width, float height, string &reftxt);
     void AddPlainText(float x, float y, float width, float height, int size, string texto, int *numref = nullptr);
+    void AddArcCircle(float x, float y, float width, float height, double &val, float t, float r, Color c);
+
+    void remove_last() {delete elements[elements.size()-1]; elements.pop_back();}
 
     // TODO: Read and write to a json
 
@@ -140,5 +144,24 @@ public:
     void SetOut() override { seleccionado = false; };
     void UpdateScreen(Vector2) override;
     void UpdateKeyboard(KeyboardKey) override;
+    void Fire() override {};
+};
+
+class ArcCircle : public UIElement
+{
+    double &value;
+    float top;
+    float radius;
+    Color color;
+
+public:
+    ArcCircle(float x, float y, float width, float height, double &val, float t, float r, Color c);
+    ~ArcCircle() = default;
+    void Init() override {};
+    void Draw() override;
+    void Unload() override {};
+    void SetOut() override {};
+    void UpdateScreen(Vector2) override{};
+    void UpdateKeyboard(KeyboardKey) override{};
     void Fire() override {};
 };

@@ -82,6 +82,7 @@ void Gameplay::UpdateScreen(double deltaTime)
       upgradeTimers[i] -= deltaTime;
       if (upgradeTimers[i] <= 0)
       {
+        canvas.remove_last();
         upgradeTimers[i] = -1; // Ensure it doesn't go below zero
         switch (i)
         {
@@ -153,6 +154,7 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
   // Handle key press events here (e.g., check if specific keys are pressed)
   canvas.UpdateKeyboard(k);
 
+  int index = -1;
   switch (k)
   {
   case KEY_LEFT:
@@ -166,52 +168,47 @@ void Gameplay::OnKeyPressed(KeyboardKey k)
     break;
   case KEY_D:
     // Double shot upgrade
-    if (gameState->upgrades[1].level <= 0 && upgradeTimers[0] <= 0)
-      upgradeTimers[0] = gameState->upgrades[1].time;
+    index = 2;
     break;
   case KEY_L:
     // Laser upgrade
-    if (gameState->upgrades[1].level <= 0 && upgradeTimers[1] <= 0)
-      upgradeTimers[1] = gameState->upgrades[3].time;
+    index = 3;
     break;
   case KEY_H:
     // Homing shot upgrade
-    if (gameState->upgrades[4].level <= 0 && upgradeTimers[2] <= 0)
-    {
-      Projectile::SetHomingShots(true);
-      upgradeTimers[2] = gameState->upgrades[4].time;
-    }
+    Projectile::SetHomingShots(true);
+    index = 4;
     break;
   case KEY_I:
     // Invencibility upgrade
-    if (gameState->upgrades[5].level <= 0 && upgradeTimers[3] <= 0)
-    {
-      upgradeTimers[3] = gameState->upgrades[5].time;
-      player->MakeInvencible(true);
-    }
+    player->MakeInvencible(true);
+    index = 5;
     break;
   case KEY_S:
     // Shield upgrade
-    if (gameState->upgrades[6].level <= 0 && upgradeTimers[4] <= 0)
+    shield = new Shield(centerposition, ASTEROID_MIN_DISTANCE - 5);
+    if (!AddGameObject(shield))
     {
-      shield = new Shield(centerposition, ASTEROID_MIN_DISTANCE - 5);
-      if (!AddGameObject(shield))
-      {
-        delete shield;
-        shield = nullptr;
-      }
-      upgradeTimers[2] = gameState->upgrades[4].time;
+      delete shield;
+      shield = nullptr;
     }
+    index = 6;
     break;
   case KEY_T:
     // Time slowdown upgrade
-    if (gameState->upgrades[7].level <= 0 && upgradeTimers[5] <= 0)
-      break;
-    upgradeTimers[5] = gameState->upgrades[7].time;
     Asteroid::Slow();
+    index = 7;
     break;
   default:
     break;
+  }
+  if (index != -1)
+  {
+    if (gameState->upgrades[index].level <= 0 && upgradeTimers[index - 2] <= 0)
+    {
+      upgradeTimers[index - 2] = gameState->upgrades[index].time;
+      canvas.AddArcCircle(UPGRADE_TIMER_X, UPGRADE_TIMER_Y, UPGRADE_TIMER_DIM, UPGRADE_TIMER_DIM, upgradeTimers[index - 2], gameState->upgrades[index].time, UPGRADE_TIMER_RADIUS, BLUE);
+    }
   }
 };
 

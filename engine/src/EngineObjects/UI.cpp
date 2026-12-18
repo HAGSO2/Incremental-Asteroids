@@ -3,14 +3,14 @@
 #pragma region Comun
 UI::UI() {};
 
-UIElement::UIElement(float x, float y, float width, float height) : area(Rectangle{x, y, width, height}) {};
+UIElement::UIElement(float x, float y, float width, float height) : area(Rectangle{x, y, width, height}), center(Vector2{x + width / 2, y + height / 2}) {};
 
 void UI::AddButton(float x, float y, float width, float height, int fontsize, const char *s, Color c, void (*Func)(void *), void *ptr)
 {
     elements.push_back(new Button(x, y, width, height, fontsize, s, c, Func, ptr));
 };
 
-void UI::AddImageButton(float x, float y, float width, float height, const char * imagePath, void (*Func)(void *), void *ptr)
+void UI::AddImageButton(float x, float y, float width, float height, const char *imagePath, void (*Func)(void *), void *ptr)
 {
     elements.push_back(new ImageButton(x, y, width, height, imagePath, Func, ptr));
 };
@@ -25,9 +25,15 @@ void UI::AddPlainText(float x, float y, float width, float height, int size, str
     elements.push_back(new PlainText(x, y, width, height, size, texto, numref));
 };
 
+void UI::AddArcCircle(float x, float y, float width, float height, double &val, float t, float r, Color c)
+{
+    elements.push_back(new ArcCircle(x, y, width, height, val, t, r, c));
+};
+
 bool UIElement::IsInside(Vector2 mouseButton) { return CheckCollisionPointRec(mouseButton, area); }
 
-void UI::Init(){
+void UI::Init()
+{
     for (int i = 0; i < elements.size(); i++)
     {
         elements[i]->Init();
@@ -42,7 +48,8 @@ void UI::Draw()
     }
 };
 
-void UI::Unload(){
+void UI::Unload()
+{
     for (int i = 0; i < elements.size(); i++)
     {
         elements[i]->Unload();
@@ -114,11 +121,12 @@ void Button::UpdateScreen(Vector2 p)
 
 #pragma region ImageButton
 
-ImageButton::ImageButton(float x, float y, float width, float height, const char * imagePath, void (*Func)(void *), void *miptr) : UIElement(x, y, width, height), imagePath{imagePath}, callback{CallBack(Func, miptr)}
+ImageButton::ImageButton(float x, float y, float width, float height, const char *imagePath, void (*Func)(void *), void *miptr) : UIElement(x, y, width, height), imagePath{imagePath}, callback{CallBack(Func, miptr)}
 {
 }
 
-void ImageButton::Init(){
+void ImageButton::Init()
+{
     Image img = LoadImage(imagePath);
     texture = LoadTextureFromImage(img);
     UnloadImage(img);
@@ -126,11 +134,12 @@ void ImageButton::Init(){
 
 void ImageButton::Draw()
 {
-    //TODO: Be able to draw the image button with adaptable size
+    // TODO: Be able to draw the image button with adaptable size
     DrawTexture(texture, area.x, area.y, WHITE);
 };
 
-void ImageButton::Unload(){
+void ImageButton::Unload()
+{
     UnloadTexture(texture);
 }
 
@@ -196,6 +205,20 @@ void TextBox::UpdateKeyboard(KeyboardKey k)
             texto.push_back((char)k);
         }
     }
+}
+
+#pragma endregion
+
+#pragma region ArcCircle
+
+ArcCircle::ArcCircle(float x, float y, float width, float height, double &val, float t, float r, Color c) : UIElement(x, y, width, height), value(val), top(t), radius(r), color(c)
+{
+}
+
+void ArcCircle::Draw()
+{
+    float finalAngle = (value / top) * 360;
+    DrawCircleSector(center, radius, 0, finalAngle, 15, color);
 }
 
 #pragma endregion
